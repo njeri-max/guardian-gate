@@ -1,0 +1,17 @@
+from fastapi import FastAPI
+
+app = FastAPI(title="GuardianGate", description="Keeping school pickups safe")
+
+
+@app.get("/")
+def welcome():
+    return {"message": "Welcome to GuardianGate🛡️"}
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+@app.get("/about")
+def about():
+    return {"project": "GuardianGate", "purpose":"keeping our kids safe"}
