@@ -15,3 +15,7 @@ def health_check():
 @app.get("/about")
 def about():
     return {"project": "GuardianGate", "purpose":"keeping our kids safe"}
+
+@app.get("/version")
+def version():
+    return {"version": "0.1.0"}

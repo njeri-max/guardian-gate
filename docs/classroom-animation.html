@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GuardianGate: a buddy wakes up</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff6e6;color:#5a1650;font:600 16px/1.5 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}h1{font-size:1.5rem;margin:0 0 4px}p{margin:0 0 14px}
+.stage{position:relative;aspect-ratio:1000/620;border-radius:22px;overflow:hidden;background:#14235e}.stage svg{position:absolute;inset:0;width:100%;height:100%}
+button{font:inherit;border:2px solid #1646c8;border-radius:12px;padding:10px 18px;margin:14px 8px 0 0;background:#1646c8;color:#fff;cursor:pointer}button+button{background:#fff;color:#5a1650;border-color:#5a1650}button:focus-visible{outline:4px solid #f4581c;outline-offset:2px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#14235e"/><stop offset=".45" stop-color="#1646c8"/><stop offset="1" stop-color="#1c5fd6"/></linearGradient>
+<filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .11" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .08  0 0 0 0 .35  1.8 0 0 0 -.65"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .05  0 0 0 0 .25  0 1.6 0 0 -.72"/></filter>
+<filter id="chalk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".25" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+<filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="6" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="art"/>
+<feTurbulence type="fractalNoise" baseFrequency=".5 .12" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .08  0 0 0 0 .3  0 1.7 0 0 -.78"/><feComposite in2="art" operator="in" result="pencil"/>
+<feMorphology in="art" operator="dilate" radius="6"/><feGaussianBlur stdDeviation="3"/><feComponentTransfer><feFuncA type="linear" slope="9" intercept="-2.5"/></feComponentTransfer><feColorMatrix values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .94  0 0 0 1 0" result="edge"/>
+<feMerge><feMergeNode in="edge"/><feMergeNode in="art"/><feMergeNode in="pencil"/></feMerge></filter>
+<g id="star"><g stroke="#f4f6ff" stroke-linecap="round" fill="none"><circle r="27" stroke-width="4" opacity=".6"/><circle r="32" stroke-width="2" opacity=".45"/><path stroke-width="4" d="M0-18V18M-18 0H18M-12-12L12 12M12-12L-12 12"/></g></g>
+<g id="lion" stroke="#5a1650" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#9a9ad2">
+<path d="M42 110C12 112 2 88 20 74" fill="none"/><circle cx="21" cy="70" r="10" fill="#6d68b3"/><path d="M36 132C26 74 90 46 150 62 190 72 204 100 200 134Z"/><path d="M120 136q-2-22 28-22h92q22 2 20 22Z"/>
+<path d="M176 40q12-20 30-9 16-16 32 0 22-6 26 14 20 8 11 27 13 17-6 28-1 21-23 20-14 17-32 5-19 11-31-6-22 0-21-20-18-12-6-28-10-20 20-31Z" fill="#6d68b3"/><ellipse cx="221" cy="80" rx="34" ry="31"/>
+<path d="M202 77q7 7 14 0M227 77q7 7 14 0M217 90h9l-4 5ZM222 95q-6 9-12 3M222 95q6 9 12 3M60 92q18-16 42-18M62 108q26-18 56-20" fill="none" stroke-width="3"/></g>
+<path id="leg" d="M-23 0C-23 36-21 62-22 86-20 101 21 101 22 86 21 60 25 34 25 0"/>
+</defs></svg>
+<main><h1>A buddy wakes up</h1><p>Classroom animation prototype. No names, no alerts, no sound.</p>
+<div class="stage" role="img" aria-label="Paper animal puppets sleep under a painted night sky. When an adult is confirmed, a star falls and the elephant wakes and leaps.">
+<svg viewBox="0 0 1000 620" preserveAspectRatio="none"><path fill="url(#sky)" d="M0 0h1000v620H0z"/><rect width="1000" height="620" filter="url(#brush)" opacity=".75"/>
+<g filter="url(#chalk)"><g class="tw"><use href="#star" x="110" y="110"/><use href="#star" x="850" y="95"/><use href="#star" transform="translate(780 285) scale(.75)"/></g><use href="#star" transform="translate(215 270) scale(.7)"/><use href="#star" transform="translate(925 250) scale(.6)"/><use href="#star" transform="translate(60 330) scale(.6)"/><use href="#star" transform="translate(270 70) scale(.5)"/><use href="#star" transform="translate(690 60) scale(.5)"/></g>
+<path d="M0 455C130 415 250 470 400 440 560 405 700 465 830 425 900 405 960 420 1000 435V620H0Z" fill="#f4581c" stroke="#5a1650" stroke-width="5"/>
+<g filter="url(#chalk)" fill="none" stroke="#5a1650" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M330 510q60-30 130-6t120-14M360 535q70-24 130 0t130-10M20 590q70-24 150-4t140-8M650 595q90-26 170-6t160-8M610 465q50-18 100 0M40 490q30-18 70-8"/><path d="M400 580c10-22 90-24 98 0s-86 26-98 0ZM418 580c10-10 54-10 62 0s-52 12-62 0Z"/></g>
+<rect y="410" width="1000" height="210" filter="url(#grain)" opacity=".28"/>
+</svg>
+<svg viewBox="0 0 1000 620">
+<g id="sleepers"><g id="lion-g"><use href="#lion" transform="translate(45 428)" filter="url(#sticker)"/><g id="peek" transform="translate(45 428)"><circle cx="209" cy="79" r="9" fill="#fff6e6" stroke="#5a1650" stroke-width="3"/><circle cx="212" cy="77" r="4" fill="#5a1650"/></g></g>
+<g transform="translate(720 432)"><g filter="url(#sticker)" stroke="#5a1650" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#9a9ad2"><g id="tort-head"><path d="M186 112C200 84 236 82 244 104 250 126 222 134 186 128Z"/><path d="M218 104q7 6 14 0" fill="none" stroke-width="3"/></g>
+<path d="M36 116q-4 24 14 24h18l4-22M140 118l4 22h22q12-6 8-26M22 112L4 120l20 6"/><path d="M20 118C24 48 72 20 112 22 158 24 190 60 194 118Z" fill="#6d68b3"/>
+<path d="M84 50h48l18 30-18 28H84L66 80ZM84 50L72 32M132 50l12-20M150 80l36-6M66 80L28 82M84 108l-6 10M132 108l6 10" fill="none"/></g></g></g>
+<g id="shadow"><ellipse cx="500" cy="572" rx="150" ry="14" fill="#5a1650" opacity=".35"/></g>
+<g id="puppet"><g filter="url(#sticker)" stroke="#5a1650" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path id="stick" fill="none" stroke-width="9"/>
+<g id="body"><path id="tail" fill="none" stroke-width="5"/>
+<g fill="var(--dark)"><use id="l1" href="#leg"/><use id="l2" href="#leg"/></g>
+<path fill="var(--main)" d="M70 130C60 70 130 38 200 53 242 62 264 92 262 130 262 176 215 196 160 192 105 196 75 176 70 130Z"/>
+<path d="M95 95q18-22 42-27M92 116q26-30 62-36M96 138q22-20 44-27" fill="none" stroke-width="2.5"/>
+<g fill="var(--main)"><use id="l3" href="#leg"/><use id="l4" href="#leg"/></g>
+<g id="head"><path fill="var(--main)" d="M238 92C236 45 285 24 318 42 348 58 356 96 340 122 322 150 284 156 260 146 244 138 239 115 238 92Z"/>
+<path id="trunk" fill="var(--main)"/><path id="rings" fill="none" stroke-width="2.5"/>
+<g id="shut" fill="none"><path d="M296 82q10 9 20 0"/></g><g id="open"><ellipse cx="306" cy="80" rx="10" ry="12" fill="#fff6e6"/><circle cx="309" cy="80" r="5" fill="#5a1650"/></g>
+<path id="smile" d="M306 126q12 12 24-2" fill="none"/><circle cx="296" cy="106" r="8" fill="#f4581c" stroke="none"/>
+<g id="ear"><path fill="var(--ear)" d="M264 48C226 20 184 48 190 96 194 134 236 148 260 120 275 100 277 70 264 48Z"/><path d="M250 64C230 62 212 72 204 88M252 80C238 82 222 94 214 110" fill="none" stroke-width="2.5"/></g></g>
+<g id="scarf" fill="var(--scarf)"><path d="M228 130C246 160 288 166 318 148L323 168C288 188 242 184 218 148Z"/><g id="flap"><path d="M230 146C214 160 206 178 188 196L208 212C228 196 238 178 246 160Z"/><path d="M222 166l16 10M209 181l15 11" stroke="#fff6e6" stroke-width="6"/></g><path d="M256 160l-4 14M278 164v14M300 160l5 13" stroke="#fff6e6" stroke-width="6"/></g>
+</g></g></g>
+<g id="stars"></g></svg></div>
+<button id="wake">Adult confirmed: wake the elephant</button><button id="sleep">Back to sleep</button></main>
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const FPS=12, END=5.2; // drawn "on twos", like stop-motion paper
+// Keyframes: [seconds, value]. This is the whole performance, in one place.
+const K={
+ lift:  [[0,32],[1.7,32],[2,42],[2.5,-235],[2.9,-205],[3.3,-225],[4,-150],[5.2,-150]],
+ squash:[[0,1],[1.7,1],[2,.86],[2.3,1.12],[2.7,.98],[3,1]],
+ tilt:  [[0,0],[1.7,0],[2,5],[2.5,-13],[3.3,-7],[4,0]],
+ legs:  [[0,0],[1.7,0],[2,.05],[2.5,1],[3.4,.9],[4,.5]],
+ head:  [[0,24],[1.1,24],[1.5,12],[2,20],[2.5,-14],[3.5,-10],[4,0]],
+ trunkA:[[0,48],[1.5,45],[2,35],[2.6,-15],[3.6,-20],[4.2,15]],
+ trunkC:[[0,-95],[1.5,-85],[2,-90],[2.6,-75],[3.6,-85],[4.2,-110]],
+ ear:   [[0,0],[1,0],[1.1,-16],[1.25,5],[1.4,-12],[1.6,0],[2.3,20],[2.8,-24],[3.1,14],[3.5,-8],[4,0]],
+ colour:[[0,0],[2.05,0],[2.4,1]],
+ peek:  [[0,0],[3,0],[3.2,1],[4.4,1],[4.7,0]],
+ neck:  [[0,0],[3.2,0],[3.5,1],[4.6,1],[5.1,0]]};
+function at(k,t){const a=K[k];if(t<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(t<a[i][0]){const[p,v]=a[i-1],[q,w]=a[i];let u=(t-p)/(q-p);u=u*u*(3-2*u);return v+(w-v)*u}return a.at(-1)[1]}
+const mix=(a,b,u)=>'rgb('+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-u)+parseInt(b.substr(i,2),16)*u))+')';
+const star=()=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#star');$('stars').append(u);return u};
+const falling=star(), burst=Array.from({length:9},star);
+function drawTrunk(a0,curl,sway){let x=330,y=98,L=[],R=[],rings='';for(let i=0;i<=12;i++){const u=i/12,a=(a0+curl*u+sway*u*u)*Math.PI/180,w=21-9*u,nx=-Math.sin(a)*w,ny=Math.cos(a)*w;L.push([x-nx,y-ny]);R.push([x+nx,y+ny]);if(i>3&&i%2==0)rings+=`M${x-nx*.8} ${y-ny*.8}L${x+nx*.2} ${y+ny*.2}`;x+=Math.cos(a)*10;y+=Math.sin(a)*10}
+ $('trunk').setAttribute('d','M'+L.map(p=>p.join(' ')).join('L')+`Q${x} ${y} ${R.at(-1).join(' ')}L`+R.reverse().map(p=>p.join(' ')).join('L'));$('rings').setAttribute('d',rings)}
+const set=(id,v)=>$(id).setAttribute('transform',v);
+// t = seconds since the adult was confirmed (null = asleep); now = clock for breathing and swaying
+function draw(t,now){
+ const s=t??0,g=k=>at(k,s),awake=t!==null&&s>1.4,idle=Math.max(0,Math.min(1,s-4)),c=g('colour');
+ const breath=Math.sin(now*1.6),sway=Math.sin(now*2.4),lift=g('lift')+idle*sway*7,sq=g('squash')*(awake?1:1+breath*.018);
+ const p=$('puppet').style;for(const[n,a,b]of[['main','9a9ad2','d8d21a'],['dark','6d68b3','b9b514'],['ear','b1b0e0','ece75a'],['scarf','a8527a','f4581c']])p.setProperty('--'+n,mix(a,b,c));
+ set('body',`translate(305 ${335+lift}) rotate(${g('tilt')+idle*sway*3} 165 195) translate(165 195) scale(${2-sq} ${sq}) translate(-165 -195)`);
+ $('stick').setAttribute('d',`M470 ${520+lift}L474 ${Math.max(574,574+lift*.15)}`);$('stick').style.opacity=lift<-25?1:0;
+ set('shadow',`translate(500 0) scale(${1+lift/500} 1) translate(-500 0)`);
+ const l=g('legs'),kick=Math.sin(s*9)*12*(s>2.3&&s<4?1:0)+idle*sway*6;
+ [[ 'l1',105,155,-72,48],['l2',228,155,-84,-40],['l3',118,160,-80,22],['l4',212,160,-88,-16]].forEach(([id,x,y,a,b],i)=>set(id,`translate(${x} ${y}) rotate(${a+(b-a)*l+(i%2?kick:-kick)})`));
+ set('head',`rotate(${g('head')+(awake?idle*sway*-4:breath*1.2)} 245 125)`);
+ set('ear',`rotate(${g('ear')+idle*Math.sin(now*2.4-.7)*7} 258 85)`);set('flap',`rotate(${-lift*.12+idle*Math.sin(now*2.4-1)*9} 236 152)`);
+ drawTrunk(g('trunkA'),g('trunkC'),awake?Math.sin(now*2.4-.9)*12:breath*4);
+ const w=awake?Math.sin(now*3)*8:0;$('tail').setAttribute('d',`M74 122C${46+w} ${114-30*l} ${36+w} ${120-45*l} ${40+w} ${150-92*l}m-8-8l8 8 6-10`);
+ const blink=awake&&now%3.7<.12,happy=s>2.4&&s<3.8;$('open').style.display=awake&&!blink&&!happy?'':'none';$('shut').style.display=awake&&!blink&&!happy?'none':'';set('shut',happy?'translate(0 166) scale(1 -1)':'');
+ set('lion-g',`translate(0 ${572*-.012*breath}) scale(1 ${1+.012*breath})`);$('peek').style.display=g('peek')>.5?'':'none';
+ const n=g('neck');set('tort-head',`translate(${n*8} ${-n*16}) rotate(${-n*14} 190 118)`);
+ // A star falls and taps the sleeping forehead.
+ const f=Math.min(1,s/1);falling.style.display=t!==null&&s<1.15?'':'none';set0(falling,850-250*f,95+305*f*f,.9-.35*f,f*200);
+ burst.forEach((b,i)=>{const u=(s-2.35)/1.5,a=i/9*6.283+.3,r=1-(1-u)**3;b.style.display=t!==null&&u>0&&u<1?'':'none';b.style.opacity=1-u*u;set0(b,500+Math.cos(a)*r*400,250+Math.sin(a)*r*215,.35+.4*(i%3)/2,u*90)});
+}
+function set0(e,x,y,k,r){e.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${k})`)}
+let started=null,last=-1;
+const clock=()=>performance.now()/1000;
+function wakeBuddy(){started=clock();last=-1} // later: called when the server says "confirmed"
+function sleepBuddy(){started=null;last=-1}
+$('wake').onclick=wakeBuddy;$('sleep').onclick=sleepBuddy;
+const frozen=new URLSearchParams(location.search).get('at'); // ?at=2.5 shows one moment, for checking drawings
+function loop(){const now=clock(),f=Math.floor(now*FPS);if(f!==last){last=f;if(still.matches)draw(started===null?null:END,0);else draw(started===null?null:now-started,now)}requestAnimationFrame(loop)}
+if(frozen!==null)draw(frozen==='sleep'?null:+frozen,1);else loop();
+</script></body></html>
