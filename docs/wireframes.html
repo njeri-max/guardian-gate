@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GuardianGate wireframes</title>
+<style>
+:root{--cobalt:#1646c8;--night:#14235e;--orange:#f4581c;--lime:#d8d21a;--ink:#5a1650;--paper:#fff6e6}
+*{box-sizing:border-box}body{margin:0;background:#f7e6cc;color:var(--ink);font:16px/1.45 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:32px 20px}h1{margin:0}h2{font-size:1.15rem;margin:0 0 4px}h3{margin:0;font-size:1.25rem}p{margin:0 0 12px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;margin:32px 0}
+.screen{background:var(--paper);border:3px solid var(--ink);border-radius:24px 28px 22px 30px;padding:20px}.phones .screen{min-height:480px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.head svg{width:78px;height:78px;flex:none;overflow:visible}
+.row{border:2px solid #cfb3bd;border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}.picked{border:3px solid var(--cobalt)}
+.btn{text-align:center;padding:12px;border-radius:12px;background:var(--cobalt);color:#fff;margin-top:10px}.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.ok{background:#f4f1b4;border:3px solid var(--ink);border-radius:12px;padding:12px;margin-bottom:12px}
+.qr{width:180px;height:180px;margin:14px auto;border:3px dashed var(--ink);display:grid;place-items:center;background:#fff}
+.photo{width:104px;height:104px;border-radius:50%;background:#ecd3c5;display:grid;place-items:center;margin:12px auto}
+.wide{margin:36px 0}.scene{display:block;width:100%;height:auto;border-radius:20px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}td,th{text-align:left;padding:10px;border-bottom:1px solid #cfb3bd}
+.dance{animation:d 1.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.tw{animation:t 1.8s ease-in-out infinite alternate}
+@keyframes d{from{transform:rotate(-4deg)}to{transform:translateY(-14px) rotate(4deg)}}@keyframes t{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.dance,.tw{animation:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#14235e"/><stop offset=".45" stop-color="#1646c8"/><stop offset="1" stop-color="#1c5fd6"/></linearGradient>
+<filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .11" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .08  0 0 0 0 .35  1.8 0 0 0 -.65"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .05  0 0 0 0 .25  0 1.6 0 0 -.72"/></filter>
+<filter id="chalk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".25" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+<filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="6" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="art"/>
+<feTurbulence type="fractalNoise" baseFrequency=".5 .12" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .08  0 0 0 0 .3  0 1.7 0 0 -.78"/><feComposite in2="art" operator="in" result="pencil"/>
+<feMorphology in="art" operator="dilate" radius="6"/><feGaussianBlur stdDeviation="3"/><feComponentTransfer><feFuncA type="linear" slope="9" intercept="-2.5"/></feComponentTransfer><feColorMatrix values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .94  0 0 0 1 0" result="edge"/>
+<feMerge><feMergeNode in="edge"/><feMergeNode in="art"/><feMergeNode in="pencil"/></feMerge></filter>
+<g id="star"><g stroke="#f4f6ff" stroke-linecap="round" fill="none"><circle r="27" stroke-width="4" opacity=".6"/><circle r="32" stroke-width="2" opacity=".45"/><path stroke-width="4" d="M0-18V18M-18 0H18M-12-12L12 12M12-12L-12 12"/></g></g>
+<g id="elephant" stroke="#5a1650" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#d8d21a">
+<path d="M74 112C46 104 34 82 40 58M40 58l-9-12M40 58l6-14" fill="none"/>
+<path d="M205 172C222 208 250 226 285 236 302 236 308 214 294 206 270 195 258 175 248 146Z" fill="#b9b514"/><path d="M85 138C62 165 40 185 8 203-2 214 10 240 28 236 66 225 105 207 132 180Z" fill="#b9b514"/>
+<path d="M70 130C60 70 130 38 200 53 242 62 264 92 262 130 262 176 215 196 160 192 105 196 75 176 70 130Z"/>
+<path d="M118 172C104 206 90 226 66 250 62 266 84 278 100 267 132 245 155 217 166 187M166 184C180 217 200 241 228 263 243 268 256 249 246 236 226 215 216 196 212 176"/>
+<path d="M225 110L335 125 322 160 280 172 232 158Z" stroke="none"/><path d="M240 90C238 45 285 24 318 44 345 60 346 92 338 108 352 126 374 116 378 90 382 70 376 56 385 42 394 32 408 40 404 54 401 70 410 92 400 117 387 149 345 156 318 142 280 151 245 130 240 90Z"/>
+<path d="M264 48C226 20 184 48 190 96 194 134 236 148 260 120 275 100 277 70 264 48Z" fill="#ece75a"/>
+<path d="M254 62C230 62 212 72 204 88M256 76C238 80 222 92 214 110M258 92C246 100 236 112 232 126M95 95q18-22 42-27M92 116q26-30 62-36M96 138q22-20 44-27M352 118l8 12M368 112l12 10M382 96l14 5M384 76l14 1" fill="none" stroke-width="2.5"/>
+<path d="M232 134C250 162 290 164 322 146L326 164C292 186 246 182 222 150Z" fill="#f4581c"/><path d="M230 146C205 150 190 164 164 156L160 176C190 186 215 176 236 164Z" fill="#f4581c"/>
+<path d="M250 156l-5 14M272 161l-2 16M296 158l3 15M208 154l5 18M186 160l2 18" stroke="#fff6e6" stroke-width="6"/>
+<path d="M300 80q9-12 18 0M316 112q12 10 22-2" fill="none"/><circle cx="300" cy="102" r="7" fill="#f4581c" stroke="none"/></g>
+<g id="lion" stroke="#5a1650" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#9a9ad2">
+<path d="M42 110C12 112 2 88 20 74" fill="none"/><circle cx="21" cy="70" r="10" fill="#6d68b3"/><path d="M36 132C26 74 90 46 150 62 190 72 204 100 200 134Z"/><path d="M120 136q-2-22 28-22h92q22 2 20 22Z"/>
+<path d="M176 40q12-20 30-9 16-16 32 0 22-6 26 14 20 8 11 27 13 17-6 28-1 21-23 20-14 17-32 5-19 11-31-6-22 0-21-20-18-12-6-28-10-20 20-31Z" fill="#6d68b3"/><ellipse cx="221" cy="80" rx="34" ry="31"/>
+<path d="M202 77q7 7 14 0M227 77q7 7 14 0M217 90h9l-4 5ZM222 95q-6 9-12 3M222 95q6 9 12 3M60 92q18-16 42-18M62 108q26-18 56-20" fill="none" stroke-width="3"/></g>
+<g id="tortoise" stroke="#5a1650" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#9a9ad2">
+<path d="M186 112C200 84 236 82 244 104 250 126 222 134 186 128Z"/><path d="M36 116q-4 24 14 24h18l4-22M140 118l4 22h22q12-6 8-26M22 112L4 120l20 6"/><path d="M20 118C24 48 72 20 112 22 158 24 190 60 194 118Z" fill="#6d68b3"/>
+<path d="M84 50h48l18 30-18 28H84L66 80ZM84 50L72 32M132 50l12-20M150 80l36-6M66 80L28 82M84 108l-6 10M132 108l6 10" fill="none"/><path d="M218 104q7 6 14 0" fill="none" stroke-width="3"/></g>
+</defs></svg>
+<main><h1>GuardianGate wireframes</h1><p>Five screens to review. The people are made up, and buttons do not work yet.</p>
+<div class="phones">
+<section><h2>1. Parent</h2><p>Give permission in under a minute.</p><div class="screen"><div class="head"><h3>Who is collecting Amina?</h3><svg viewBox="0 0 100 100" aria-hidden="true"><path filter="url(#sticker)" d="M50 86C16 62 8 42 18 26 30 12 46 20 50 34 56 18 74 12 84 28 92 46 80 64 50 86Z" fill="#f4581c" stroke="#5a1650" stroke-width="4"/></svg></div><div class="row picked">✓ Mary Otieno<br>Aunt</div><div class="row">Joseph Kamau<br>Grandfather</div><div class="row">Day<br>Thursday 14 January</div><div class="btn">Allow Mary on Thursday</div><div class="btn alt">Add someone else</div></div></section>
+<section><h2>2. Guardian</h2><p>One screen to open at the gate.</p><div class="screen"><div class="head"><h3>Your pass for Amina</h3><svg viewBox="0 0 420 420" aria-hidden="true"><use href="#elephant" y="70" filter="url(#sticker)"/></svg></div><p>Thursday 14 January</p><div class="qr">QR code</div><p>New code in 42 seconds</p><p>Show this to staff. They will also check your face.</p></div></section>
+<section><h2>3. Gate staff</h2><p>One answer, then a human check.</p><div class="screen"><div class="head"><h3>Check the person</h3><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sticker)" stroke="#5a1650" stroke-width="4" stroke-linejoin="round"><path d="M44 48h46v12h-8v12H70V60H44Z" fill="#d8d21a"/><circle cx="32" cy="53" r="21" fill="#d8d21a"/><circle cx="32" cy="53" r="8" fill="#1646c8"/></g></svg></div><div class="ok">✓ Permission is valid</div><div class="photo">Photo</div><p>Mary Otieno, aunt<br>Collecting Amina, Sunbirds class</p><div class="btn">This is Mary: confirm</div><div class="btn alt">Not the same person</div></div></section>
+</div>
+<section class="wide"><h2>4. Classroom</h2><p>The elephant's adult has been confirmed. No names, no alerts.</p>
+<svg class="scene" viewBox="0 0 1000 620" role="img" aria-label="Paper puppets on a painted night. An elephant in a striped scarf leaps among chalk stars while a lion and a tortoise sleep on orange ground.">
+<path fill="url(#sky)" d="M0 0h1000v620H0z"/><rect width="1000" height="620" filter="url(#brush)" opacity=".75"/>
+<g filter="url(#chalk)"><g class="tw"><use href="#star" x="110" y="110"/><use href="#star" x="850" y="95"/><use href="#star" transform="translate(780 285) scale(.75)"/></g><use href="#star" transform="translate(215 270) scale(.7)"/><use href="#star" transform="translate(925 250) scale(.6)"/><use href="#star" transform="translate(60 330) scale(.6)"/><use href="#star" transform="translate(270 70) scale(.5)"/><use href="#star" transform="translate(690 60) scale(.5)"/></g>
+<path d="M0 455C130 415 250 470 400 440 560 405 700 465 830 425 900 405 960 420 1000 435V620H0Z" fill="#f4581c" stroke="#5a1650" stroke-width="5"/>
+<g filter="url(#chalk)" fill="none" stroke="#5a1650" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M330 510q60-30 130-6t120-14M360 535q70-24 130 0t130-10M20 590q70-24 150-4t140-8M650 595q90-26 170-6t160-8M610 465q50-18 100 0M40 490q30-18 70-8"/><path d="M400 580c10-22 90-24 98 0s-86 26-98 0ZM418 580c10-10 54-10 62 0s-52 12-62 0Z"/></g>
+<rect y="410" width="1000" height="210" filter="url(#grain)" opacity=".28"/>
+<g class="dance"><g filter="url(#sticker)"><path d="M503 300L508 560" stroke="#5a1650" stroke-width="9" stroke-linecap="round"/><use href="#elephant" transform="translate(305 92) scale(1.15)"/></g></g>
+<use href="#lion" transform="translate(45 428)" filter="url(#sticker)"/><use href="#tortoise" transform="translate(700 432)" filter="url(#sticker)"/>
+<g filter="url(#chalk)" fill="none" stroke="#fff6e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M222 416h15l-15 17h15M196 386h20l-20 22h20M955 500h13l-13 15h13M968 465h18l-18 20h18"/></g>
+</svg></section>
+<section class="wide"><h2>5. School admin</h2><p>Explain any pickup, and notice unusual patterns.</p><div class="screen"><div class="head"><h3>Today's pickups</h3><svg viewBox="0 0 250 160" aria-hidden="true"><use href="#tortoise" filter="url(#sticker)"/></svg></div><div class="scroll"><table><tr><th>Time</th><th>Child</th><th>Collected by</th><th>Checked by</th><th>Result</th></tr><tr><td>15:42</td><td>Amina</td><td>Mary Otieno</td><td>Mr Ali</td><td>✓ Released</td></tr><tr><td>15:47</td><td>Leo</td><td>Joseph Kamau</td><td>Ms Wanja</td><td>✎ Manual: phone dead</td></tr><tr><td>15:51</td><td>Zuri</td><td>Not released</td><td>Mr Ali</td><td>! Pass already used</td></tr></table></div></div></section>
+</main></body></html>

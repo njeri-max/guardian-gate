@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Editor settings
+.vscode/
+
+# Private planning notes: threat list, interview notes
+docs/private/
