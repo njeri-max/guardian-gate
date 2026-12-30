@@ -3,7 +3,9 @@ A child pickup safety app, built while learning step by step.
 
 [![CI](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml)
 
-**Status:** working on your own computer, not yet hosted. A parent gives permission, the guardian shows a one-minute pass, staff check the face, and the child's animal buddy wakes up on the classroom screen. All people are made up. This is a prototype: do not use it with real families yet.
+**Try it: <https://guardian-gate.onrender.com>** Press **Try it with a pretend school**; no account needed. The free host sleeps when quiet, so the first visit can take about a minute.
+
+**Status:** live as a demo. A parent gives permission, the guardian shows a one-minute pass, staff check the face, and the child's animal buddy wakes up on the classroom screen. All people are made up. This is a prototype: do not use it with real families yet.
 
 **Built with:** FastAPI, PostgreSQL, React, TypeScript, pytest, Playwright, Docker and GitHub Actions.
 
@@ -16,6 +18,7 @@ make setup   # once
 make dev     # starts the database, adds made-up data, runs the app
 make check   # tests and code checks
 make e2e     # plays a whole pickup in Chrome
+make live    # plays the visitor stories on the real site
 make stop    # stops the database
 make reset   # deletes the local demo data and starts fresh
 ```
