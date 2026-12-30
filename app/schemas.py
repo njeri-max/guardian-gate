@@ -101,6 +101,7 @@ class Me(BaseModel):
     id: int
     name: str
     school: str
+    today: date
     roles: list[Role]
 
 

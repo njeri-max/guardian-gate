@@ -1,16 +1,20 @@
 PY := .venv/bin/python
-.PHONY: setup dev check test demo stop reset
+.PHONY: setup dev check test demo stop reset web e2e
 
 setup:  ## Install everything (once)
 	test -d .venv || python3 -m venv .venv
 	$(PY) -m pip install -r requirements-dev.txt
+	cd web && npm ci
 
 demo:   ## Start the database, update its tables, add made-up data
 	./scripts/db.sh start
 	$(PY) -m alembic upgrade head
 	$(PY) -m app.demo
 
-dev: demo  ## Run the app
+web:    ## Build the web pages
+	cd web && npm run build
+
+dev: demo web  ## Run the app
 	$(PY) -m uvicorn app.main:app --reload
 
 test:   ## Run the tests
@@ -20,6 +24,10 @@ test:   ## Run the tests
 check: test  ## Everything the pipeline checks
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
+
+e2e: web  ## Play a whole pickup in real browsers
+	./scripts/db.sh start
+	cd web && npm run e2e
 
 stop:   ## Stop the database
 	./scripts/db.sh stop
