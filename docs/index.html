@@ -11,6 +11,7 @@
       main { max-width: 1100px; margin: auto; padding: 24px 16px 48px; }
       h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; } p { margin: 8px 0 20px; }
       video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; background: #5a1650; }
+      @media (max-width: 700px) and (orientation: portrait) { video { aspect-ratio: 9 / 16; max-height: 82vh; } }
       nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
       a { color: inherit; font-weight: 700; padding: 12px 20px; border: 2px solid #fff6e6; border-radius: 14px; text-decoration: none; }
       a.main { background: #d8d21a; border-color: #d8d21a; color: #5a1650; }
@@ -21,14 +22,21 @@
     <main>
       <h1>GuardianGate</h1>
       <p>Every child goes home with the right person. The film has no sound, so nothing is missing if yours is off.</p>
-      <video controls playsinline preload="metadata" poster="video/poster.jpg" aria-label="Illustrated film about GuardianGate">
+      <video controls playsinline preload="metadata" aria-label="Illustrated film about GuardianGate">
+        <source src="video/guardian-gate-tall.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
         <source src="video/guardian-gate.mp4" type="video/mp4" />
       </video>
       <nav>
         <a class="main" href="https://guardian-gate.onrender.com">🎒 Try the app</a>
         <a href="https://github.com/njeri-max/guardian-gate/blob/main/docs/video/README.md">Read it as text</a>
+        <a href="video/guardian-gate-tall.mp4" download>Get the phone film</a>
         <a href="https://github.com/njeri-max/guardian-gate">See the code</a>
       </nav>
     </main>
+    <script>
+      // The still picture has to match the shape of the film.
+      const phone = matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+      document.querySelector("video").poster = phone ? "video/poster-tall.jpg" : "video/poster.jpg";
+    </script>
   </body>
 </html>

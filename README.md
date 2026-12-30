@@ -7,7 +7,7 @@ A child pickup safety app, built while learning step by step.
 
 **[▶ Watch the two-minute film](https://njeri-max.github.io/guardian-gate/)** (no sound needed) or [read it as text](docs/video/README.md).
 
-**Try it: <https://guardian-gate.onrender.com>** Press **Try it with a pretend school**; no account needed. The free host sleeps when quiet, so the first visit can take about a minute.
+**Try it: <https://guardian-gate.onrender.com>** Press **Try it with a pretend school**; no account needed. On a phone, choose **Add to Home Screen** in the browser menu to keep it like an app. The free host sleeps when quiet, so the first visit can take about a minute.
 
 **Status:** live as a demo. A parent gives permission, the guardian shows a one-minute pass, staff check the face, and the child's animal buddy wakes up on the classroom screen. All people are made up. This is a prototype: do not use it with real families yet.
 
@@ -42,4 +42,3 @@ Then open <http://127.0.0.1:8000> and press **Try it with a pretend school** to 
 - [Data model](docs/data-model.md): what it stores, and the life of a pickup
 - [Art direction](docs/art-direction.md): the paper-puppet style
 - [Wireframes](https://njeri-max.github.io/guardian-gate/wireframes.html) and [classroom animation](https://njeri-max.github.io/guardian-gate/classroom-animation.html)
-- Lessons as I build: [0, endpoints](notes/lesson-00.md), [1, saving data](notes/lesson-01.md), [2, login and roles](notes/lesson-02.md), [3, safe pickups](notes/lesson-03.md), [4, screens and the pipeline](notes/lesson-04.md) and [5, going online](notes/lesson-05.md)

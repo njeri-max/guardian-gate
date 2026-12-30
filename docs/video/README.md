@@ -1,6 +1,6 @@
 # The GuardianGate film, in words
 
-The film has no sound. This page says everything it shows, for anyone who cannot watch it. **[Watch the film](https://njeri-max.github.io/guardian-gate/)**
+The film has no sound. This page says everything it shows, for anyone who cannot watch it. **[Watch the film](https://njeri-max.github.io/guardian-gate/)** Phones get a tall version.
 
 | Part | What it shows |
 |---|---|
