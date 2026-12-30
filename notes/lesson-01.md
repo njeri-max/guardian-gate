@@ -4,7 +4,7 @@
 
 ## Follow one request
 
-1. You send JSON to `POST /children`.
+1. You send JSON to `POST /api/children`.
 2. `ChildCreate` in `app/schemas.py` checks it, like a receptionist checking a form. If the form is wrong, the answer is `422` and our function never runs.
 3. `add_child` in `app/routers/children.py` checks that the classroom belongs to this school.
 4. **PostgreSQL**, our database, saves the child. It also enforces the rule that no two children in a classroom share a buddy.
@@ -26,7 +26,7 @@
 
 ## Try it
 
-Run `make dev`, open <http://127.0.0.1:8000/docs>, and use **POST /children** with **Try it out**:
+Run `make dev`, open <http://127.0.0.1:8000/docs>, log in with **POST /api/login** as `admin@example.com` (password in the README), then use **POST /api/children** with **Try it out**:
 
 1. Send this and expect `201`:
 
@@ -36,7 +36,7 @@ Run `make dev`, open <http://127.0.0.1:8000/docs>, and use **POST /children** wi
 
 2. Change only the name and expect `409`.
 3. Change the animal to `dragon` and expect `422`.
-4. Stop the app, start it again and run **GET /children**. Baraka is still there.
+4. Stop the app, start it again and run **GET /api/children**. Baraka is still there.
 
 ## Explain it two ways
 

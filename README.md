@@ -1,7 +1,7 @@
 # guardian-gate
 A child pickup safety API, built while learning APIs step by step
 
-**Status:** early prototype. the API saves classrooms, children, guardians and one-day pickup permissions. There is no login yet, so run it only on your own computer with made-up people. Passes and the release flow are designed but not built. All people shown are made up.
+**Status:** in progress. The API has login, four roles, invitations, trusted adults and one-day pickup permissions. Passes and the release flow come next, then the screens. All people are made up.
 
 ## Run it
 
@@ -12,9 +12,17 @@ make setup   # once
 make dev     # starts the database, adds made-up data, runs the app
 make check   # tests and code checks
 make stop    # stops the database
+make reset   # deletes the local demo data and starts fresh
 ```
 
-Then open <http://127.0.0.1:8000/docs>.
+Then open <http://127.0.0.1:8000/docs> and use **POST /api/login** with one of these made-up people. The password is `sleepy-elephant-demo`.
+
+| Email | Role |
+|---|---|
+| `admin@example.com` | School admin |
+| `gate@example.com` | Gate staff |
+| `parent@example.com` | Parent |
+| `guardian@example.com` | Guardian |
 
 ## Design
 
@@ -22,4 +30,4 @@ Then open <http://127.0.0.1:8000/docs>.
 - [Data model](docs/data-model.md): what it stores, and the life of a pickup
 - [Art direction](docs/art-direction.md): the paper-puppet style
 - [Wireframes](docs/wireframes.html) and [classroom animation](docs/classroom-animation.html): download and open in a browser
-- Lessons as I build: [0, endpoints](notes/lesson-00.md) and [1, saving data](notes/lesson-01.md)
+- Lessons as I build: [0, endpoints](notes/lesson-00.md), [1, saving data](notes/lesson-01.md) and [2, login and roles](notes/lesson-02.md)

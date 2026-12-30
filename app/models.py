@@ -69,6 +69,9 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(80))
+    # Empty until the person accepts an invitation and can log in.
+    email: Mapped[str | None] = mapped_column(String(254), unique=True)
+    password_hash: Mapped[str | None] = mapped_column(String(200))
 
 
 class Membership(Base):
@@ -113,6 +116,51 @@ class Child(Base):
     name: Mapped[str] = mapped_column(String(80))
     animal: Mapped[str] = mapped_column(String(20))
     scarf: Mapped[str] = mapped_column(String(20))
+
+
+class ChildParent(Base):
+    __tablename__ = "child_parents"
+
+    child_id: Mapped[int] = mapped_column(ForeignKey("children.id"), primary_key=True)
+    parent_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True, index=True)
+
+
+class ChildGuardian(Base):
+    """An adult the family trusts. They still need permission for a particular day."""
+
+    __tablename__ = "child_guardians"
+
+    child_id: Mapped[int] = mapped_column(ForeignKey("children.id"), primary_key=True)
+    guardian_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True, index=True)
+    relationship: Mapped[str] = mapped_column(String(40))
+
+
+class LoginSession(Base):
+    __tablename__ = "login_sessions"
+
+    # Only a fingerprint of the cookie, so a leaked database cannot be used to log in.
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Invitation(Base):
+    __tablename__ = "invitations"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class FailedLogin(Base):
+    __tablename__ = "failed_logins"
+    __table_args__ = (Index("ix_failed_logins_lookup", "key_hash", "at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key_hash: Mapped[str] = mapped_column(String(64))
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class Authorisation(Base):
