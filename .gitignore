@@ -232,3 +232,4 @@ docs/private/
 node_modules/
 web/test-results/
 web/playwright-report/
+web/video/screens/

@@ -3,6 +3,10 @@ A child pickup safety app, built while learning step by step.
 
 [![CI](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml)
 
+[![A preview of the film: a parent allows an aunt to collect a child, staff check the aunt at the gate, and an elephant puppet wakes up in the classroom](docs/video/preview.gif)](docs/video/guardian-gate.mp4)
+
+**[▶ Watch the two-minute film](docs/video/guardian-gate.mp4)** (no sound needed) or [read it as text](docs/video/README.md).
+
 **Try it: <https://guardian-gate.onrender.com>** Press **Try it with a pretend school**; no account needed. The free host sleeps when quiet, so the first visit can take about a minute.
 
 **Status:** live as a demo. A parent gives permission, the guardian shows a one-minute pass, staff check the face, and the child's animal buddy wakes up on the classroom screen. All people are made up. This is a prototype: do not use it with real families yet.
