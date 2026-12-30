@@ -46,3 +46,19 @@ test("a phone joins the same pretend school as the aunt", async ({ browser }) =>
   await phone.goto("/demo#not-a-real-key");
   await expect(phone.getByText("This demo has ended.")).toBeVisible();
 });
+
+test("the app can be added to a phone's home screen", async ({ browser }) => {
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await page.goto("/");
+  const phone = await page.context().newCDPSession(page);
+  const { errors, url } = await phone.send("Page.getAppManifest");
+  expect(url).toContain("/assets/app/manifest.json");
+  expect(errors).toEqual([]);
+  const manifest = await (await page.request.get("/assets/app/manifest.json")).json();
+  const icons = manifest.icons.map((icon: { src: string }) => `/assets/app/${icon.src}`);
+  for (const icon of [...icons, "/assets/app/icon-180.png"])
+    expect((await page.request.get(icon)).headers()["content-type"]).toBe("image/png");
+  // Chrome's own list of reasons it would refuse to install the app.
+  const { installabilityErrors } = await phone.send("Page.getInstallabilityErrors");
+  expect(installabilityErrors.filter((problem) => problem.errorId !== "in-incognito")).toEqual([]);
+});

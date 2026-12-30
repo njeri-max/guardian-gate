@@ -31,3 +31,16 @@ body { overflow: hidden; }
 .stop-point b { display: grid; place-items: center; width: 180px; height: 180px; margin: 0 auto 18px; font-size: 92px; line-height: 1; border-radius: 50%; background: #fff; border: 8px solid var(--plum); }
 .passed b { background: #f3f0b4; border-color: var(--cobalt); } .stop-point em { display: block; font-size: 64px; line-height: 1.1; font-style: normal; color: #0b6b4f; }
 .dark { inset: 0; z-index: 9; background: var(--night); }
+
+/* The tall film, 1080 by 1920: words sit in a band below the picture. */
+.tall #root { width: 1080px; height: 1920px; }
+.tall .night-sky { background: linear-gradient(var(--night) 186px, transparent 480px), linear-gradient(transparent 1370px, #f4581c 1370px), url("../src/sky.svg") center 186px / 1935px 1200px no-repeat, var(--night); }
+.panel { z-index: 4; left: 0; right: 0; top: 1440px; bottom: 0; background: var(--paper); border-top: 8px solid var(--plum); }
+.tall .words { width: 940px; max-width: none; top: 1448px; bottom: 110px; display: grid; place-content: center; padding: 0; background: none; border: 0; font-size: 74px; text-wrap: balance; }
+.tall .stand { bottom: 450px; }
+.tall .gate { left: -850px; top: 480px; box-shadow: 0 400px 0 #f4581c; }
+.tall .box { display: grid; grid-template-columns: 170px 1fr; gap: 0 34px; align-content: center; height: 340px; min-height: 0; padding: 24px 40px; text-align: left; }
+.tall .box .icon { grid-row: span 2; align-self: center; margin: 0; width: 160px; height: 160px; } .tall .box h2 { align-self: end; margin: 0 0 8px; font-size: 56px; } .tall .box p { font-size: 46px; } .tall .box small { margin-top: 8px; font-size: 40px; }
+.tall .laptop { left: 40px; width: 960px; height: 700px; } .tall .laptop img { width: 1376px; left: -213px; }
+.tall .title { width: 1000px; text-align: center; } .tall .title h1 { font-size: 132px; } .tall .end { width: 940px; } .tall .end h1 { font-size: 122px; } .tall .end p { font-size: 60px; } .tall .end .by { font-size: 42px; }
+.tall .stop-point { display: flex; align-items: center; gap: 40px; width: 730px; transform-origin: 90px 50%; text-align: left; font-size: 62px; } .tall .stop-point b { flex: none; margin: 0; } .tall .stop-point em { margin-left: auto; font-size: 84px; }

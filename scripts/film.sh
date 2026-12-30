@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Photographs the real app, then records docs/video/guardian-gate.mp4.
+# Photographs the real app, then records the wide and tall films in docs/video.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 (cd web && npm run build)
@@ -9,4 +9,5 @@ curl -fsS --retry 30 --retry-delay 1 --retry-all-errors http://localhost:8020/he
 cd web
 node video/capture.mjs
 npx tsc -p video
-node video/record.mjs "${FFMPEG:-ffmpeg}"
+node video/record.mjs "${FFMPEG:-ffmpeg}" wide
+node video/record.mjs "${FFMPEG:-ffmpeg}" tall
