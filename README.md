@@ -1,7 +1,7 @@
 # guardian-gate
 A child pickup safety API, built while learning APIs step by step
 
-**Status:** in progress. The API has login, four roles, invitations, trusted adults and one-day pickup permissions. Passes and the release flow come next, then the screens. All people are made up.
+**Status:** in progress. The API handles the whole pickup: permission, a one-minute single-use pass, a human face check, release, alerts and a tamper-evident history. The screens come next. All people are made up.
 
 ## Run it
 
@@ -30,4 +30,4 @@ Then open <http://127.0.0.1:8000/docs> and use **POST /api/login** with one of t
 - [Data model](docs/data-model.md): what it stores, and the life of a pickup
 - [Art direction](docs/art-direction.md): the paper-puppet style
 - [Wireframes](docs/wireframes.html) and [classroom animation](docs/classroom-animation.html): download and open in a browser
-- Lessons as I build: [0, endpoints](notes/lesson-00.md), [1, saving data](notes/lesson-01.md) and [2, login and roles](notes/lesson-02.md)
+- Lessons as I build: [0, endpoints](notes/lesson-00.md), [1, saving data](notes/lesson-01.md), [2, login and roles](notes/lesson-02.md) and [3, safe pickups](notes/lesson-03.md)

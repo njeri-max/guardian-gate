@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session  # noqa: E402
 from app.db import Base, engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import ChildParent, Membership, School, User  # noqa: E402
+from app.security import today_at  # noqa: E402
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -90,3 +91,44 @@ def amina(classroom):
         "animal": "elephant",
         "scarf": "stripes",
     }
+
+
+@pytest.fixture
+def child(admin, amina):
+    return admin.post("/api/children", json=amina).json()
+
+
+@pytest.fixture
+def parent(log_in, school, child):
+    return log_in("parent", school, child_ids=[child["id"]])
+
+
+@pytest.fixture
+def pickup(parent, child, school):
+    aunt = {"name": "Mary Otieno", "relationship": "Aunt"}
+    guardian = parent.post(f"/api/children/{child['id']}/guardians", json=aunt).json()["person"]
+    return {
+        "child_id": child["id"],
+        "guardian_id": guardian["id"],
+        "pickup_date": today_at(school).isoformat(),
+    }
+
+
+@pytest.fixture
+def staff(log_in, school):
+    return log_in("staff", school)
+
+
+@pytest.fixture
+def aunt(parent, pickup):
+    """Aunt Mary, logged in through her invitation and allowed to collect Amina today."""
+    details = {"name": "Mary Otieno", "relationship": "Aunt"}
+    invited = parent.post(f"/api/children/{pickup['child_id']}/guardians", json=details).json()
+    account = {"email": "mary@example.com", "password": PASSWORD}
+    browser = TestClient(app)
+    browser.post("/api/invitations/accept", json=account | {"invitation": invited["invitation"]})
+    assert browser.post("/api/login", json=account).status_code == 204
+    browser.person_id = invited["person"]["id"]
+    allowed = parent.post("/api/authorisations", json=pickup | {"guardian_id": browser.person_id})
+    browser.authorisation_id = allowed.json()["id"]
+    return browser

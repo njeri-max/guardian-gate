@@ -1,9 +1,9 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, StringConstraints
 
-from app.models import Animal, AuthorisationStatus, Role, Scarf
+from app.models import Animal, AuthorisationStatus, PickupStatus, Role, Scarf
 
 
 def words(longest: int):
@@ -116,3 +116,79 @@ class AuthorisationOut(Outgoing):
     guardian: PersonOut
     pickup_date: date
     status: AuthorisationStatus
+
+
+class PassCreate(Incoming):
+    child_id: Id
+
+
+class PassOut(BaseModel):
+    code: str
+    expires_at: datetime
+
+
+class Scan(Incoming):
+    code: Annotated[str, words(100)]
+
+
+class WithoutPass(Incoming):
+    child_id: Id
+    adult_id: Id
+    reason: Annotated[str, words(300)] = Field(examples=["Phone is dead. ID checked."])
+
+
+class PickupOut(Outgoing):
+    id: int
+    child: ChildOut
+    adult: PersonOut
+    status: PickupStatus
+    without_pass_reason: str | None
+    updated_at: datetime
+
+
+class ExpectedAdult(PersonOut):
+    relationship: str
+
+
+class GateChild(BaseModel):
+    child: ChildOut
+    status: PickupStatus | None = Field(description="Empty while the child is still waiting")
+    pickup_id: int | None
+    expected: list[ExpectedAdult]
+
+
+class BlockCreate(Incoming):
+    child_id: Id
+    name: Annotated[str, words(80)]
+    reason: Annotated[str, words(300)]
+
+
+class BlockOut(Outgoing):
+    id: int
+    child_id: int
+    name: str
+    reason: str
+    lifted_at: datetime | None
+
+
+class HistoryOut(Outgoing):
+    number: int
+    at: datetime
+    actor_id: int
+    action: str
+    details: dict[str, int | str]
+
+
+class HistoryCheck(BaseModel):
+    intact: bool
+    events: int
+    first_problem: int | None
+    latest_seal: str | None = Field(description="Keep a copy elsewhere to notice missing events")
+
+
+class NotificationOut(Outgoing):
+    id: int
+    child: ChildOut
+    kind: str
+    at: datetime
+    read_at: datetime | None

@@ -6,27 +6,6 @@ import app.security
 from app.models import School
 
 
-@pytest.fixture
-def child(admin, amina):
-    return admin.post("/api/children", json=amina).json()
-
-
-@pytest.fixture
-def parent(log_in, school, child):
-    return log_in("parent", school, child_ids=[child["id"]])
-
-
-@pytest.fixture
-def pickup(parent, child, school):
-    aunt = {"name": "Mary Otieno", "relationship": "Aunt"}
-    guardian = parent.post(f"/api/children/{child['id']}/guardians", json=aunt).json()["person"]
-    return {
-        "child_id": child["id"],
-        "guardian_id": guardian["id"],
-        "pickup_date": app.security.today_at(school).isoformat(),
-    }
-
-
 def test_parent_allows_a_pickup(parent, pickup):
     response = parent.post("/api/authorisations", json=pickup)
     assert response.status_code == 201
@@ -91,6 +70,10 @@ def test_another_school_cannot_see_or_change_anything(log_in, db, parent, pickup
     assert other.get(f"/api/children/{pickup['child_id']}").status_code == 404
     assert other.post("/api/authorisations", json=pickup).status_code == 404
     assert other.post(f"/api/authorisations/{saved['id']}/cancel").status_code == 404
+    assert other.get(f"/api/children/{pickup['child_id']}/guardians").status_code == 404
+    assert other.get("/api/gate/children").json() == []
+    block = {"child_id": pickup["child_id"], "name": "X", "reason": "X"}
+    assert other.post("/api/blocks", json=block).status_code == 404
     parent_of_amina = {"name": "X", "role": "parent", "child_ids": [pickup["child_id"]]}
     assert other.post("/api/people", json=parent_of_amina).status_code == 404
 

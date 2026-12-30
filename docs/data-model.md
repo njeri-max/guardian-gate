@@ -14,7 +14,7 @@ erDiagram
     AUTHORISATION ||--o{ PICKUP_PASS : issues
     CHILD ||--o{ PICKUP : has
     PICKUP_PASS o|--o| PICKUP : opens
-    SCHOOL ||--o{ AUDIT_EVENT : records
+    SCHOOL ||--o{ HISTORY_EVENT : records
     USER ||--o{ NOTIFICATION : receives
 ```
 
@@ -24,11 +24,11 @@ erDiagram
 |---|---|---|
 | `membership` | user, school, role | One person can hold several roles |
 | `child` | classroom, name, animal, scarf | Animal and scarf pair is unique in a classroom |
-| `authorisation` | child, guardian, date, status | Draft, active, or cancelled |
-| `block` | child, user or name, reason | Admin only; always wins |
+| `authorisation` | child, guardian, date, status | Active or cancelled |
+| `block` | child, adult's name, reason | Admin only; always wins |
 | `pickup_pass` | token hash, expiry, used time | The raw token is never stored |
-| `pickup` | child, guardian, status, override reason | One open or completed pickup per child per day |
-| `audit_event` | actor, action, previous hash, hash | Added to, never edited |
+| `pickup` | child, adult, status, reason when there is no pass | One open or completed pickup per child per day |
+| `history_event` | actor, action, ids, seal | Added to, never edited; contains no names |
 
 Every school-owned table carries `school_id`, and every query filters by it.
 
