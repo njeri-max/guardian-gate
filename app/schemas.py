@@ -138,6 +138,10 @@ class WithoutPass(Incoming):
     reason: Annotated[str, words(300)] = Field(examples=["Phone is dead. ID checked."])
 
 
+class LateNotice(BaseModel):
+    parents_told: int
+
+
 class PickupOut(Outgoing):
     id: int
     child: ChildOut

@@ -5,7 +5,7 @@ const live = process.env.LIVE_URL;
 
 export default defineConfig({
   testDir: "e2e",
-  testMatch: live ? "demo.spec.ts" : "*.spec.ts",
+  testMatch: live ? ["demo.spec.ts", "owl.spec.ts"] : "*.spec.ts",
   timeout: 40_000,
   workers: 1, // the tests share one school day
   forbidOnly: !!process.env.CI,

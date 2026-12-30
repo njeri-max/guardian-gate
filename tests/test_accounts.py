@@ -94,6 +94,8 @@ RULES = [
     ("POST", "/api/authorisations", {"admin", "parent"}),
     ("POST", "/api/authorisations/999/cancel", {"admin", "parent"}),
     ("POST", "/api/passes", {"parent", "guardian"}),
+    ("POST", "/api/owl", {"parent"}),
+    ("POST", "/api/gate/children/999/late", {"admin", "staff"}),
     ("GET", "/api/gate/children", {"admin", "staff"}),
     ("POST", "/api/gate/scan", {"admin", "staff"}),
     ("POST", "/api/gate/without-pass", {"admin", "staff"}),

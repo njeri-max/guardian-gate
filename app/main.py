@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
-from app.routers import accounts, authorisations, children, demo, gate, records, screens
+from app.routers import accounts, authorisations, children, demo, gate, owl, records, screens
 from app.services.pickups import Refused
 
 app = FastAPI(title="GuardianGate", description="Keeping school pickups safe")
@@ -46,6 +46,7 @@ api.include_router(children.router)
 api.include_router(authorisations.router)
 api.include_router(gate.router)
 api.include_router(records.router)
+api.include_router(owl.router)
 api.include_router(screens.router)
 api.include_router(demo.router)
 
@@ -70,7 +71,7 @@ def about():
 
 @app.get("/version")
 def version():
-    return {"version": "0.5.0"}
+    return {"version": "0.6.0"}
 
 
 # The built web pages. Any other address opens the app, which shows the right page.

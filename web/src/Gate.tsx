@@ -10,6 +10,7 @@ export function Gate() {
   const pickups = useLoad<Pickup[]>("/pickups", 5);
   const [current, setCurrent] = useState<number>();
   const [scanning, setScanning] = useState(false);
+  const [told, setTold] = useState("");
   const { busy, error, run, clear } = useAction();
   const refresh = () => Promise.all([children.reload(), pickups.reload()]);
   const pickup = pickups.data?.find((each) => each.id === current);
@@ -120,6 +121,7 @@ export function Gate() {
       <section className="card">
         <h2>{waiting.length ? `Still here: ${waiting.length}` : "Everyone has gone home 🌙"}</h2>
         <Problem>{children.error}</Problem>
+        {told && <p className="good" role="status">{told}</p>}
         <ul className="rows">
           {children.data?.map((row) => (
             <li key={row.child.id} className={row.status === "released" ? "done" : ""}>
@@ -155,6 +157,26 @@ export function Gate() {
                   </Form>
                 </details>
               )}
+              {row.status === null && (
+                <button
+                  className="quiet"
+                  disabled={busy}
+                  aria-label={`Tell the parents that ${row.child.name} is still here`}
+                  onClick={() =>
+                    void run(async () => {
+                      setTold("");
+                      const { parents_told } = await post<{ parents_told: number }>(`/gate/children/${row.child.id}/late`);
+                      setTold(
+                        parents_told
+                          ? `✓ ${row.child.name}'s parents have a message in the app. Phone them too.`
+                          : `⚠ ${row.child.name} has no parent account. Phone the family now.`,
+                      );
+                    })
+                  }
+                >
+                  Tell the parents
+                </button>
+              )}
               {row.pickup_id && row.status !== "released" && (
                 <button className="quiet" onClick={() => setCurrent(row.pickup_id!)}>
                   Continue
@@ -166,8 +188,8 @@ export function Gate() {
         <details>
           <summary>When a child is still waiting</summary>
           <ol>
-            <li>Keep the child with a familiar adult, somewhere calm.</li>
-            <li>Call the parents, then the family's other contacts.</li>
+            <li>Keep the child at school, somewhere calm, with two members of staff.</li>
+            <li>Press “Tell the parents”. Call them, then the family's other contacts.</li>
             <li>Never release to someone new without the parents' permission here.</li>
             <li>If nobody answers, follow your school's child protection policy.</li>
           </ol>
