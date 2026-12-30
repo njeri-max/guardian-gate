@@ -54,6 +54,7 @@ if (previews) {
   const best = [[0, 1.5, 4.5], [1, 9.5, 12.5], [3, 2, 4.6], [5, 5, 8.6], [6, 0.8, 5], [8, 1, 3.6], [12, 4.5, 8]];
   const keep = best.map(([scene, from, to]) => `between(t,${starts[scene] + from},${starts[scene] + to})`).join("+");
   encode("-vf", `select='${keep}',setpts=N/${FPS}/TB,fps=10,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, "-loop", "0", join(out, "preview.gif"));
+  encode("-vf", "select=eq(n\\,100),scale=1280:-1", "-frames:v", "1", "-q:v", "4", join(out, "poster.jpg"));
   console.log(`${frames} frames, ${total.toFixed(1)} s, ${(statSync(join(out, "guardian-gate.mp4")).size / 1e6).toFixed(1)} MB`);
   rmSync(folder, { recursive: true });
 }

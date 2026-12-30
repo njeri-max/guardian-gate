@@ -3,9 +3,9 @@ A child pickup safety app, built while learning step by step.
 
 [![CI](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml)
 
-[![A preview of the film: a parent allows an aunt to collect a child, staff check the aunt at the gate, and an elephant puppet wakes up in the classroom](docs/video/preview.gif)](docs/video/guardian-gate.mp4)
+[![A preview of the film: a parent allows an aunt to collect a child, staff check the aunt at the gate, and an elephant puppet wakes up in the classroom](docs/video/preview.gif)](https://njeri-max.github.io/guardian-gate/)
 
-**[▶ Watch the two-minute film](docs/video/guardian-gate.mp4)** (no sound needed) or [read it as text](docs/video/README.md).
+**[▶ Watch the two-minute film](https://njeri-max.github.io/guardian-gate/)** (no sound needed) or [read it as text](docs/video/README.md).
 
 **Try it: <https://guardian-gate.onrender.com>** Press **Try it with a pretend school**; no account needed. The free host sleeps when quiet, so the first visit can take about a minute.
 
@@ -15,7 +15,7 @@ A child pickup safety app, built while learning step by step.
 
 ## Run it
 
-You need Python 3.12 or newer, PostgreSQL 16 and Node 22 or newer.
+You need Python 3.12 or newer, PostgreSQL 16 or newer and Node 22 or newer.
 
 ```
 make setup   # once
@@ -41,5 +41,5 @@ Then open <http://127.0.0.1:8000> and press **Try it with a pretend school** to 
 - [Product brief](docs/product-brief.md): who it is for, and the safety rules
 - [Data model](docs/data-model.md): what it stores, and the life of a pickup
 - [Art direction](docs/art-direction.md): the paper-puppet style
-- [Wireframes](docs/wireframes.html) and [classroom animation](docs/classroom-animation.html): download and open in a browser
+- [Wireframes](https://njeri-max.github.io/guardian-gate/wireframes.html) and [classroom animation](https://njeri-max.github.io/guardian-gate/classroom-animation.html)
 - Lessons as I build: [0, endpoints](notes/lesson-00.md), [1, saving data](notes/lesson-01.md), [2, login and roles](notes/lesson-02.md), [3, safe pickups](notes/lesson-03.md), [4, screens and the pipeline](notes/lesson-04.md) and [5, going online](notes/lesson-05.md)
