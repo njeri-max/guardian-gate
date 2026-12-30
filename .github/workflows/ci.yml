@@ -46,6 +46,22 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
 
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: guardian, POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U guardian" --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the package that goes online
+        run: docker build -t guardian-gate .
+      - name: Start it the way the host does, and try it
+        run: ./scripts/try-package.sh
+
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

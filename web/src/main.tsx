@@ -4,6 +4,7 @@ import { Admin } from "./Admin";
 import { ApiError, get, post, type Me } from "./api";
 import { Buddy } from "./Buddy";
 import { Classroom } from "./Classroom";
+import { demo, DemoBar, TryDemo } from "./Demo";
 import { Family } from "./Family";
 import { Gate } from "./Gate";
 import "./style.css";
@@ -19,7 +20,17 @@ function App() {
       if (error.status === 401) setMe(null);
       else setProblem(error.message);
     });
-  useEffect(() => void load(), []);
+  useEffect(() => {
+    const key = location.pathname === "/demo" && location.hash.slice(1);
+    if (!key) return void load();
+    // A phone that scanned the demo's QR code joins the same pretend school as the aunt.
+    localStorage.setItem("demoKey", key);
+    history.replaceState(null, "", "/");
+    demo.enter("guardian").then(load, (error: ApiError) => {
+      setProblem(error.message);
+      void load();
+    });
+  }, []);
   useEffect(() => {
     localStorage.language = language;
     document.documentElement.lang = language;
@@ -32,12 +43,18 @@ function App() {
         <button className="link" lang={language === "en" ? "sw" : "en"} onClick={() => setLanguage(language === "en" ? "sw" : "en")}>
           {language === "en" ? "Kiswahili" : "English"}
         </button>
-        {me && <LogOut done={() => setMe(null)} />}
+        {me && <LogOut
+            done={() => {
+              demo.end();
+              setMe(null);
+            }}
+          />}
       </header>
       <main>
         <Problem>{problem}</Problem>
+        {me !== undefined && <DemoBar role={me?.roles[0]} changed={load} />}
         {me === null && <Welcome loggedIn={load} />}
-        {me && <Home me={me} />}
+        {me && <Home key={me.id} me={me} toGate={() => demo.enter("staff").then(load)} />}
       </main>
     </LanguageContext.Provider>
   );
@@ -61,6 +78,7 @@ function Welcome({ loggedIn }: { loggedIn: () => Promise<void> }) {
       <Buddy animal="elephant" scarf="stripes" awake />
       <h1>{say("welcome")}</h1>
       <p className="lead">{say("promise")}</p>
+      {!invitation && !demo.key() && <TryDemo started={loggedIn} />}
       {joined && <p className="good">{say("joined")}</p>}
       {invitation ? (
         <Form
@@ -87,7 +105,7 @@ function Welcome({ loggedIn }: { loggedIn: () => Promise<void> }) {
   );
 }
 
-function Home({ me }: { me: Me }) {
+function Home({ me, toGate }: { me: Me; toGate: () => Promise<void> }) {
   const pages = [
     ...(me.roles.some((role) => role === "parent" || role === "guardian") ? (["Family"] as const) : []),
     ...(me.roles.some((role) => role === "staff" || role === "admin") ? (["Gate"] as const) : []),
@@ -108,7 +126,7 @@ function Home({ me }: { me: Me }) {
           ))}
         </nav>
       )}
-      {page === "Family" && <Family me={me} />}
+      {page === "Family" && <Family me={me} toGate={toGate} />}
       {page === "Gate" && <Gate />}
       {page === "School" && <Admin />}
     </>

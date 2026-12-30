@@ -28,6 +28,10 @@ button:disabled { opacity: .6; cursor: wait; } .big { width: 100%; font-size: 1.
 .pass { text-align: center; } .pass img { width: min(100%, 340px); border-radius: 12px; } video { width: 100%; border-radius: 12px; background: #000; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+.demo { background: #f3f0b4; border: 3px dashed var(--plum); border-radius: 22px; padding: 12px 18px; margin-bottom: 16px; }
+.people { display: flex; flex-wrap: wrap; align-items: center; } .people a { padding: 12px; color: inherit; font-weight: 700; }
+.demo p { margin: 6px 0; } .demo img { display: block; width: 200px; border-radius: 12px; } .try { margin: 0 0 24px; } .try p { margin: 0; }
+
 /* Paper puppets: muted and low when asleep, bright and raised when awake. */
 .buddy { --main: #9a9ad2; --dark: #6d68b3; --light: #b9b8e4; display: inline-block; overflow: visible; }
 .buddy.awake { --main: #d8d21a; --dark: #b9b514; --light: #ece75a; }

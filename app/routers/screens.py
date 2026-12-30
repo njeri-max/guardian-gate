@@ -42,9 +42,13 @@ def connect_screen(classroom_id: Id, db: Db, caller: AdminOnly) -> ScreenCode:
 def open_screen(details: Scan, response: Response, db: Db):
     if db.get(ClassroomScreen, fingerprint(details.code)) is None:
         raise HTTPException(404, "This screen link is not valid.")
+    set_screen_cookie(response, details.code)
+
+
+def set_screen_cookie(response: Response, code: str) -> None:
     response.set_cookie(
         COOKIE,
-        details.code,
+        code,
         max_age=180 * 24 * 3600,
         httponly=True,
         secure=settings.secure_cookies,

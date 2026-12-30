@@ -117,6 +117,9 @@ OPEN = {
     ("POST", "/api/invitations/accept"),
     ("POST", "/api/screen/open"),
     ("GET", "/api/screen/live"),
+    ("GET", "/api/demo"),
+    ("POST", "/api/demo"),
+    ("POST", "/api/demo/enter"),
 }
 
 

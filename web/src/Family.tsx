@@ -2,10 +2,11 @@ import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { post, type Adult, type Child, type Me, type Note, type Permission } from "./api";
 import { Buddy } from "./Buddy";
+import { demo } from "./Demo";
 import { Field, Form, PrivateLink, Problem, useAction, useLoad } from "./ui";
 import { useWords } from "./words";
 
-export function Family({ me }: { me: Me }) {
+export function Family({ me, toGate }: { me: Me; toGate: () => Promise<void> }) {
   const say = useWords();
   const parent = me.roles.includes("parent");
   const children = useLoad<Child[]>("/children");
@@ -19,7 +20,7 @@ export function Family({ me }: { me: Me }) {
   const mine = active?.filter((each) => each.guardian.id === me.id && each.pickup_date === me.today);
   const given = active?.filter((each) => each.guardian.id !== me.id);
 
-  if (passFor) return <Pass child={passFor} close={() => setPassFor(undefined)} />;
+  if (passFor) return <Pass child={passFor} toGate={toGate} close={() => setPassFor(undefined)} />;
   return (
     <>
       <Problem>{error?.message ?? (children.error || permissions.error)}</Problem>
@@ -143,7 +144,8 @@ function ChildCard({ child, me, changed, collect }: { child: Child; me: Me; chan
   );
 }
 
-function Pass({ child, close }: { child: Child; close: () => void }) {
+function Pass({ child, toGate, close }: { child: Child; toGate: () => Promise<void>; close: () => void }) {
+  const carry = useAction();
   const say = useWords();
   const [picture, setPicture] = useState<{ image: string; code: string; until: number }>();
   const [left, setLeft] = useState(0);
@@ -198,6 +200,21 @@ function Pass({ child, close }: { child: Child; close: () => void }) {
           <p>
             <strong>{say("showStaff")}</strong>
           </p>
+          {demo.key() && (
+            <button
+              className="big"
+              disabled={carry.busy}
+              onClick={() =>
+                void carry.run(() => {
+                  demo.carryPass(picture.code);
+                  return toGate();
+                })
+              }
+            >
+              Take this pass to the gate
+            </button>
+          )}
+          <Problem>{carry.error?.message}</Problem>
         </>
       )}
       <button className="quiet" onClick={close}>
