@@ -22,7 +22,7 @@ body { overflow: hidden; }
 .box .icon { display: grid; place-items: center; width: 140px; height: 140px; margin: 0 auto 24px; font-size: 84px; line-height: 1; border-radius: 50%; background: #f3f0b4; border: 6px solid var(--plum); }
 .box h2 { font-size: 48px; } .box p { margin: 0; font-size: 40px; line-height: 1.25; } .box small { display: block; margin-top: 20px; font-size: 34px; font-weight: 800; color: var(--cobalt); }
 .title { color: var(--paper); width: 1080px; } .title h1 { font-size: 150px; margin: 0; white-space: nowrap; } .title p { margin: 10px 0 0; font-size: 54px; font-weight: 700; }
-.end { width: 800px; text-align: center; padding: 50px 20px; color: var(--plum); background: var(--paper); border: 7px solid var(--plum); border-radius: 44px; } .end h1 { font-size: 104px; } .end p { font-size: 52px; color: var(--cobalt); } .end .by { font-size: 34px; color: var(--plum); }
+.end { width: 800px; text-align: center; padding: 50px 20px; color: var(--plum); background: var(--paper); border: 7px solid var(--plum); border-radius: 44px; } .end h1 { font-size: 104px; } .end p { font-size: 52px; color: var(--cobalt); }
 .animal .puppet { transform: var(--pose) !important; transform-origin: 50% 90%; }
 .animal .buddy { width: 100%; display: block; }
 .chalk { position: absolute; inset: -60px 0 auto; text-align: center; color: #f4f6ff; font-size: 60px; }
@@ -42,5 +42,5 @@ body { overflow: hidden; }
 .tall .box { display: grid; grid-template-columns: 170px 1fr; gap: 0 34px; align-content: center; height: 340px; min-height: 0; padding: 24px 40px; text-align: left; }
 .tall .box .icon { grid-row: span 2; align-self: center; margin: 0; width: 160px; height: 160px; } .tall .box h2 { align-self: end; margin: 0 0 8px; font-size: 56px; } .tall .box p { font-size: 46px; } .tall .box small { margin-top: 8px; font-size: 40px; }
 .tall .laptop { left: 40px; width: 960px; height: 700px; } .tall .laptop img { width: 1376px; left: -213px; }
-.tall .title { width: 1000px; text-align: center; } .tall .title h1 { font-size: 132px; } .tall .end { width: 940px; } .tall .end h1 { font-size: 122px; } .tall .end p { font-size: 60px; } .tall .end .by { font-size: 42px; }
+.tall .title { width: 1000px; text-align: center; } .tall .title h1 { font-size: 132px; } .tall .end { width: 940px; } .tall .end h1 { font-size: 122px; } .tall .end p { font-size: 60px; }
 .tall .stop-point { display: flex; align-items: center; gap: 40px; width: 730px; transform-origin: 90px 50%; text-align: left; font-size: 62px; } .tall .stop-point b { flex: none; margin: 0; } .tall .stop-point em { margin-left: auto; font-size: 84px; }

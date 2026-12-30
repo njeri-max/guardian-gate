@@ -1,5 +1,5 @@
 # guardian-gate
-A child pickup safety app, built while learning step by step.
+**Every child goes home with the right person.** GuardianGate is a school pickup safety app: parents choose who may collect, staff check the person at the gate, and an animal buddy wakes up to tell the child their grown-up is here.
 
 [![CI](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml)
 
