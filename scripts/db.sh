@@ -17,6 +17,10 @@ case "${1:-start}" in
         || createdb -h 127.0.0.1 -p $PORT -U guardian "$name"
     done
     echo "Database ready on port $PORT" ;;
+  reset)  # deletes this computer's demo data only
+    "$0" start
+    dropdb -h 127.0.0.1 -p $PORT -U guardian --force guardian
+    createdb -h 127.0.0.1 -p $PORT -U guardian guardian ;;
   stop) pg_ctl -D "$DATA" -w stop ;;
-  *) echo "Use: scripts/db.sh start|stop"; exit 1 ;;
+  *) echo "Use: scripts/db.sh start|stop|reset"; exit 1 ;;
 esac

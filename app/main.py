@@ -1,10 +1,28 @@
-from fastapi import FastAPI
+from urllib.parse import urlsplit
 
-from app.routers import authorisations, children
+from fastapi import APIRouter, FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from app.routers import accounts, authorisations, children
 
 app = FastAPI(title="GuardianGate", description="Keeping school pickups safe")
-app.include_router(children.router)
-app.include_router(authorisations.router)
+
+
+@app.middleware("http")
+async def refuse_other_websites(request: Request, call_next):
+    """Stops another website from making a logged-in person's browser change things here."""
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        origin = request.headers.get("origin")
+        if origin and urlsplit(origin).netloc != request.headers.get("host"):
+            return JSONResponse({"detail": "Requests from other sites are refused."}, 403)
+    return await call_next(request)
+
+
+api = APIRouter(prefix="/api")
+api.include_router(accounts.router)
+api.include_router(children.router)
+api.include_router(authorisations.router)
+app.include_router(api)
 
 
 @app.get("/")
@@ -24,4 +42,4 @@ def about():
 
 @app.get("/version")
 def version():
-    return {"version": "0.1.0"}
+    return {"version": "0.2.0"}

@@ -1,5 +1,5 @@
 PY := .venv/bin/python
-.PHONY: setup dev check test demo stop
+.PHONY: setup dev check test demo stop reset
 
 setup:  ## Install everything (once)
 	test -d .venv || python3 -m venv .venv
@@ -23,3 +23,7 @@ check: test  ## Everything the pipeline checks
 
 stop:   ## Stop the database
 	./scripts/db.sh stop
+
+reset:  ## Delete the demo data on this computer and start fresh
+	./scripts/db.sh reset
+	$(MAKE) demo
