@@ -26,6 +26,7 @@ from app.security import (
     invite,
     password_matches,
     start_session,
+    today_at,
 )
 
 router = APIRouter(tags=["accounts"])
@@ -95,6 +96,7 @@ def who_am_i(caller: LoggedIn) -> Me:
         id=caller.user.id,
         name=caller.user.name,
         school=caller.school.name,
+        today=today_at(caller.school),
         roles=sorted(caller.roles),
     )
 

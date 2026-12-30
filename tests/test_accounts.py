@@ -86,6 +86,7 @@ RULES = [
     ("GET", "/api/authorisations", {"admin", "staff", "parent", "guardian"}),
     ("GET", "/api/classrooms", {"admin", "staff"}),
     ("POST", "/api/classrooms", {"admin"}),
+    ("POST", "/api/classrooms/999/screen", {"admin"}),
     ("POST", "/api/children", {"admin"}),
     ("POST", "/api/people", {"admin"}),
     ("GET", "/api/children/999/guardians", {"admin", "parent"}),
@@ -109,7 +110,14 @@ RULES = [
     ("GET", "/api/notifications", {"admin", "staff", "parent", "guardian"}),
     ("POST", "/api/notifications/read", {"admin", "staff", "parent", "guardian"}),
 ]
-OPEN = {("POST", "/api/login"), ("POST", "/api/logout"), ("POST", "/api/invitations/accept")}
+OPEN = {
+    ("GET", "/api/"),
+    ("POST", "/api/login"),
+    ("POST", "/api/logout"),
+    ("POST", "/api/invitations/accept"),
+    ("POST", "/api/screen/open"),
+    ("GET", "/api/screen/live"),
+}
 
 
 @pytest.mark.parametrize("role", ["admin", "staff", "parent", "guardian"])
@@ -132,7 +140,12 @@ def test_no_endpoint_is_missing_from_the_permission_table():
         if path.startswith("/api/")
         for method in methods
     }
-    ids = {"authorisations": "authorisation", "pickups": "pickup", "blocks": "block"}
+    ids = {
+        "classrooms": "classroom",
+        "authorisations": "authorisation",
+        "pickups": "pickup",
+        "blocks": "block",
+    }
 
     def template(path):
         for word, name in ids.items():

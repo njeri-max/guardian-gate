@@ -1,0 +1,59 @@
+:root { --cobalt: #1646c8; --night: #14235e; --orange: #f4581c; --bright: #d8d21a; --plum: #5a1650; --paper: #fff6e6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f8e6cc; color: var(--plum); font: 500 17px/1.5 ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; }
+header { display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: var(--paper); border-bottom: 3px solid var(--plum); }
+header a { font-weight: 800; color: inherit; text-decoration: none; margin-right: auto; }
+main { max-width: 620px; margin: auto; padding: 16px; }
+h1, h2 { line-height: 1.2; margin: 0 0 12px; } h1 { font-size: 1.7rem; } h2 { font-size: 1.3rem; }
+.card { background: var(--paper); border: 3px solid var(--plum); border-radius: 22px; padding: 18px; margin-bottom: 16px; }
+.welcome { text-align: center; } .welcome form { text-align: left; } .welcome .buddy { width: 150px; }
+.lead { font-size: 1.2rem; } .who { margin: 0 0 12px; }
+.heading { display: flex; align-items: center; gap: 12px; } .heading .buddy { width: 72px; flex: none; }
+label { display: block; margin: 12px 0; font-weight: 700; }
+input, select { font: inherit; display: block; width: 100%; min-height: 48px; padding: 8px 12px; margin-top: 4px; border: 2px solid var(--plum); border-radius: 12px; background: #fff; color: inherit; }
+fieldset { border: 0; padding: 0; margin: 0; }
+.choice { display: flex; gap: 12px; align-items: center; border: 2px solid #b48aac; border-radius: 12px; padding: 8px 14px; font-weight: 500; cursor: pointer; }
+.choice:has(:checked) { border-color: var(--cobalt); box-shadow: 0 0 0 2px var(--cobalt); } .choice input { width: 22px; min-height: 22px; margin: 0; }
+button { font: inherit; font-weight: 700; min-height: 48px; padding: 8px 18px; border: 2px solid var(--cobalt); border-radius: 12px; background: var(--cobalt); color: #fff; cursor: pointer; margin: 6px 6px 6px 0; }
+button:disabled { opacity: .6; cursor: wait; } .big { width: 100%; font-size: 1.15rem; min-height: 60px; }
+.quiet { background: #fff; color: var(--plum); border-color: var(--plum); } .link { background: none; border: 0; color: var(--plum); text-decoration: underline; margin: 0; padding: 8px; }
+[aria-current] { background: var(--plum); color: #fff; }
+:focus-visible { outline: 4px solid var(--orange); outline-offset: 2px; }
+.good, .problem { padding: 10px 14px; border-radius: 12px; border: 2px solid var(--plum); font-weight: 700; } .good { background: #f3f0b4; } .problem { background: #ffdccc; }
+.stop { background: #ffdccc; border-width: 6px; }
+.rows { list-style: none; padding: 0; margin: 0; } .rows li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid #cfaec8; }
+.rows .buddy { width: 52px; } .grow { flex: 1; min-width: 130px; } .done { opacity: .75; }
+.rows details[open] { flex-basis: 100%; } summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 48px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; text-align: left; } th, td { padding: 8px; border-top: 1px solid #cfaec8; }
+.pass { text-align: center; } .pass img { width: min(100%, 340px); border-radius: 12px; } video { width: 100%; border-radius: 12px; background: #000; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Paper puppets: muted and low when asleep, bright and raised when awake. */
+.buddy { --main: #9a9ad2; --dark: #6d68b3; --light: #b9b8e4; display: inline-block; overflow: visible; }
+.buddy.awake { --main: #d8d21a; --dark: #b9b514; --light: #ece75a; }
+.ink, .ink * { stroke: var(--plum); stroke-linecap: round; stroke-linejoin: round; } .ink { fill: var(--main); stroke-width: 5; }
+.dark { fill: var(--dark); } .light { fill: var(--light); } .paper { fill: var(--paper); } .ink .spots * { stroke: none; }
+.ink .light, .ink .dark, .ink path, .ink circle, .ink ellipse { transition: fill .5s steps(5); }
+.edge * { fill: var(--paper) !important; stroke: var(--paper) !important; stroke-width: 20; stroke-linejoin: round; stroke-linecap: round; }
+.stick { stroke: var(--plum); stroke-width: 7; stroke-linecap: round; opacity: 0; } .awake .stick { opacity: 1; }
+.scarf .cloth { fill: var(--orange); } .scarf.spots .cloth { fill: var(--cobalt); } .scarf.zigzag .cloth { fill: #0f8a7e; } .scarf.checks .cloth { fill: #b0246a; }
+.scarf .pattern, .scarf .pattern * { stroke: var(--paper); } .ink .pattern .dots * { fill: var(--paper); stroke: none; }
+.ink .eyes-open * { stroke-width: 3; }
+.asleep .eyes-open, .awake .eyes-shut { display: none; }
+.classroom { position: fixed; inset: 0; max-width: none; background: var(--night) url("./sky.svg") center / 100% 100%; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: 2vh 2vw; padding: 20vh 3vw 4vh; overflow: hidden; }
+.spot { position: relative; width: min(21vw, 38vh); } .full .spot { width: min(12.5vw, 24vh); }
+.classroom.full { background-size: 100% 185%; background-position: bottom; padding-top: 12vh; } .spot .buddy { width: 100%; }
+.spot .puppet { transform-origin: 50% 90%; }
+.classroom .asleep .puppet { transform: translateY(46px); animation: breathe 4s steps(12) infinite alternate; }
+.classroom .awake .puppet { animation: wake 2.2s steps(26) both, sway 2.6s steps(16) 2.2s infinite alternate; }
+@keyframes breathe { from { transform: translateY(46px) scaleY(1); } to { transform: translateY(46px) scaleY(1.03); } }
+@keyframes wake {
+  0% { transform: translateY(46px); } 18% { transform: translateY(46px) rotate(-4deg); } 26% { transform: translateY(46px) rotate(4deg); }
+  42% { transform: translateY(58px) scaleY(.88); } 62% { transform: translateY(-90px) scaleY(1.08) rotate(-6deg); }
+  78% { transform: translateY(-62px) rotate(6deg); } 100% { transform: translateY(-26px) rotate(-3deg); }
+}
+@keyframes sway { from { transform: translateY(-26px) rotate(-3deg); } to { transform: translateY(-40px) rotate(3deg); } }
+.stars { position: absolute; inset: -24% 0 auto; text-align: center; color: #f4f6ff; font-size: 2.4vw; animation: twinkle 1.6s steps(8) infinite alternate; }
+@keyframes twinkle { from { opacity: 1; transform: scale(1); } to { opacity: .5; transform: scale(1.25); } }
+.night { color: #fff; font-size: 2rem; align-self: center; } .offline { position: absolute; bottom: 8px; right: 16px; margin: 0; background: var(--paper); border-radius: 10px; padding: 4px 12px; }
+@media (prefers-reduced-motion: reduce) { .classroom .puppet, .stars { animation: none !important; } .classroom .awake .puppet { transform: translateY(-30px); } * { transition: none !important; } }

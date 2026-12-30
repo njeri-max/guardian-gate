@@ -289,3 +289,13 @@ class Notification(Base):
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     child: Mapped[Child] = relationship()
+
+
+class ClassroomScreen(Base):
+    """A display in a classroom. It can only see sleeping and waking buddies."""
+
+    __tablename__ = "classroom_screens"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    classroom_id: Mapped[int] = mapped_column(ForeignKey("classrooms.id"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

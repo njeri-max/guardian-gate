@@ -227,3 +227,8 @@ docs/private/
 
 # Local database files
 .local/
+
+# Web app
+node_modules/
+web/test-results/
+web/playwright-report/

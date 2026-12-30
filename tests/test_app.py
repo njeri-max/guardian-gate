@@ -7,7 +7,7 @@ from app.demo import PASSWORD, add_demo_data
 from app.main import app
 
 
-@pytest.mark.parametrize("path", ["/", "/health", "/about", "/version"])
+@pytest.mark.parametrize("path", ["/api/", "/health", "/about", "/version"])
 def test_first_endpoints_still_work(path):
     assert TestClient(app).get(path).status_code == 200
 
