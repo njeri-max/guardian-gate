@@ -5,7 +5,8 @@ from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.routers import accounts, authorisations, children, gate, records, screens
+from app.config import settings
+from app.routers import accounts, authorisations, children, demo, gate, records, screens
 from app.services.pickups import Refused
 
 app = FastAPI(title="GuardianGate", description="Keeping school pickups safe")
@@ -22,6 +23,8 @@ async def protect_browsers(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Frame-Options"] = "DENY"
+    if settings.secure_cookies:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
     if request.url.path.startswith("/api"):
         response.headers["Cache-Control"] = "no-store"
     elif not request.url.path.startswith(("/docs", "/redoc")):
@@ -44,6 +47,7 @@ api.include_router(authorisations.router)
 api.include_router(gate.router)
 api.include_router(records.router)
 api.include_router(screens.router)
+api.include_router(demo.router)
 
 
 @api.get("/", tags=["about"])
@@ -66,7 +70,7 @@ def about():
 
 @app.get("/version")
 def version():
-    return {"version": "0.4.0"}
+    return {"version": "0.5.0"}
 
 
 # The built web pages. Any other address opens the app, which shows the right page.

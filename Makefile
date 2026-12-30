@@ -15,7 +15,7 @@ web:    ## Build the web pages
 	cd web && npm run build
 
 dev: demo web  ## Run the app
-	$(PY) -m uvicorn app.main:app --reload
+	DEMO=true $(PY) -m uvicorn app.main:app --reload
 
 test:   ## Run the tests
 	./scripts/db.sh start

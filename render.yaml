@@ -1,0 +1,19 @@
+# Tells Render how to host GuardianGate. It holds no secrets.
+services:
+  - type: web
+    name: guardian-gate
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass # go online only when every GitHub check is green
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # paste the Neon address into Render, never into GitHub
+      - key: HISTORY_KEY
+        generateValue: true
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: DEMO
+        value: "true"

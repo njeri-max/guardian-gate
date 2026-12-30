@@ -1,9 +1,11 @@
 # guardian-gate
-A child pickup safety API, built while learning APIs step by step
+A child pickup safety app, built while learning step by step.
+
+[![CI](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/njeri-max/guardian-gate/actions/workflows/ci.yml)
 
 **Status:** working on your own computer, not yet hosted. A parent gives permission, the guardian shows a one-minute pass, staff check the face, and the child's animal buddy wakes up on the classroom screen. All people are made up. This is a prototype: do not use it with real families yet.
 
-**Built with:** FastAPI, PostgreSQL, React, TypeScript, pytest, Playwright and GitHub Actions.
+**Built with:** FastAPI, PostgreSQL, React, TypeScript, pytest, Playwright, Docker and GitHub Actions.
 
 ## Run it
 
@@ -18,7 +20,7 @@ make stop    # stops the database
 make reset   # deletes the local demo data and starts fresh
 ```
 
-Then open <http://127.0.0.1:8000> and log in as one of these made-up people. The API guide is at `/docs`. The password is `sleepy-elephant-demo`.
+Then open <http://127.0.0.1:8000> and press **Try it with a pretend school** to play every role. Or log in as one of these made-up people. The API guide is at `/docs`. The password is `sleepy-elephant-demo`.
 
 | Email | Role |
 |---|---|
@@ -33,4 +35,4 @@ Then open <http://127.0.0.1:8000> and log in as one of these made-up people. The
 - [Data model](docs/data-model.md): what it stores, and the life of a pickup
 - [Art direction](docs/art-direction.md): the paper-puppet style
 - [Wireframes](docs/wireframes.html) and [classroom animation](docs/classroom-animation.html): download and open in a browser
-- Lessons as I build: [0, endpoints](notes/lesson-00.md), [1, saving data](notes/lesson-01.md), [2, login and roles](notes/lesson-02.md), [3, safe pickups](notes/lesson-03.md) and [4, screens and the pipeline](notes/lesson-04.md)
+- Lessons as I build: [0, endpoints](notes/lesson-00.md), [1, saving data](notes/lesson-01.md), [2, login and roles](notes/lesson-02.md), [3, safe pickups](notes/lesson-03.md), [4, screens and the pipeline](notes/lesson-04.md) and [5, going online](notes/lesson-05.md)

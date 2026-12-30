@@ -2,6 +2,7 @@ import jsQR from "jsqr";
 import { useEffect, useRef, useState } from "react";
 import { post, type GateChild, type Pickup } from "./api";
 import { Buddy } from "./Buddy";
+import { demo } from "./Demo";
 import { Field, Form, Problem, useAction, useLoad } from "./ui";
 
 export function Gate() {
@@ -23,6 +24,10 @@ export function Gate() {
         await refresh();
       }
     });
+  useEffect(() => {
+    const code = demo.takePass();
+    if (code) void start("/gate/scan", { code });
+  }, []);
   const step = (name: string) =>
     run(async () => {
       try {
