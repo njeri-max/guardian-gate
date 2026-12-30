@@ -4,6 +4,7 @@ import secrets
 import unicodedata
 from datetime import UTC, date, datetime, timedelta
 
+from fastapi import HTTPException
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
@@ -33,6 +34,9 @@ MESSAGES = {
     "no_permission": "There is no permission for this adult today.",
     "already_open": "This child is already being collected, or has gone home.",
 }
+
+
+LATE_AGAIN_MINUTES = 10
 
 
 class Refused(Exception):
@@ -87,6 +91,47 @@ def tell_admins(db: Session, school_id: int, child_id: int, kind: str) -> None:
         Notification(user_id=admin, school_id=school_id, child_id=child_id, kind=kind)
         for admin in admins.all()
     )
+
+
+def tell_parents(db: Session, school_id: int, child_id: int, kind: str) -> int:
+    parents = db.scalars(
+        select(ChildParent.parent_id).where(ChildParent.child_id == child_id)
+    ).all()
+    db.add_all(
+        Notification(user_id=parent, school_id=school_id, child_id=child_id, kind=kind)
+        for parent in parents
+    )
+    return len(parents)
+
+
+def tell_parents_late(db: Session, caller: Caller, child_id: int) -> int:
+    """Tells the parents their child is still waiting, and keeps a record of the late pickup."""
+    lock_school(db, caller.school.id)
+    gone = db.scalar(
+        select(Pickup.id).where(
+            Pickup.child_id == child_id,
+            Pickup.pickup_date == today_at(caller.school),
+            Pickup.status == PickupStatus.released,
+        )
+    )
+    if gone:
+        raise HTTPException(409, "This child has already gone home.")
+    recently = datetime.now(UTC) - timedelta(minutes=LATE_AGAIN_MINUTES)
+    told = db.scalar(
+        select(Notification.id)
+        .where(
+            Notification.child_id == child_id,
+            Notification.kind == "late",
+            Notification.at > recently,
+        )
+        .limit(1)
+    )
+    if told:
+        raise HTTPException(409, "The parents were told a few minutes ago. Please phone them.")
+    parents = tell_parents(db, caller.school.id, child_id, "late")
+    record(db, caller.school.id, caller.user.id, "late", child_id=child_id, parents_told=parents)
+    db.commit()
+    return parents
 
 
 def refuse(db: Session, caller: Caller, reason: str, child_id: int = 0, adult_id: int = 0):
@@ -223,18 +268,7 @@ def move(db: Session, caller: Caller, pickup_id: int, new: PickupStatus) -> Pick
     pickup.status, pickup.checked_by = new, caller.user.id
     record(db, caller.school.id, caller.user.id, new.value, pickup_id=pickup.id)
     if new == PickupStatus.released:
-        parents = db.scalars(
-            select(ChildParent.parent_id).where(ChildParent.child_id == pickup.child_id)
-        ).all()
-        db.add_all(
-            Notification(
-                user_id=parent,
-                school_id=pickup.school_id,
-                child_id=pickup.child_id,
-                kind="released",
-            )
-            for parent in parents
-        )
+        tell_parents(db, pickup.school_id, pickup.child_id, "released")
     elif new == PickupStatus.rejected:
         tell_admins(db, pickup.school_id, pickup.child_id, "rejected")
     db.commit()

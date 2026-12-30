@@ -195,3 +195,23 @@ def test_history_never_contains_names(admin, staff, code):
     scan(staff, code)
     history = admin.get("/api/history").text
     assert "Amina" not in history and "Mary" not in history
+
+
+def test_parents_are_told_when_a_child_is_still_waiting(parent, staff, admin, child, code):
+    late = f"/api/gate/children/{child['id']}/late"
+    assert staff.post(late).json() == {"parents_told": 1}
+    assert kinds(parent) == ["late"]
+    assert staff.post(late).status_code == 409  # one message, not many
+    assert admin.get("/api/history").json()[0]["action"] == "late"
+    pickup = scan(staff, code).json()
+    step(staff, pickup, "confirm")
+    step(staff, pickup, "release")
+    assert "gone home" in staff.post(late).json()["detail"]
+
+
+def test_another_school_cannot_send_a_late_notice(log_in, child, db):
+    other = School(name="Another School")
+    db.add(other)
+    db.commit()
+    stranger = log_in("staff", other)
+    assert stranger.post(f"/api/gate/children/{child['id']}/late").status_code == 404

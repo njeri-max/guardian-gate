@@ -11,6 +11,10 @@ A child pickup safety app, built while learning step by step.
 
 **Status:** live as a demo. A parent gives permission, the guardian shows a one-minute pass, staff check the face, and the child's animal buddy wakes up on the classroom screen. All people are made up. This is a prototype: do not use it with real families yet.
 
+**Keeping children safe:** [How we protect children](https://guardian-gate.onrender.com/protect) compares the app with guidance from UNICEF, Kenya's data protection office and the NSPCC, and says what is not done yet.
+
+**Owl, the helper:** a parent can type "Grandma is collecting Amina on Friday" and Owl fills in the form. Owl uses simple rules today, not AI. It cannot allow, release or block anyone, and it must pass [an exam](tests/test_owl.py) of tricky sentences before every release.
+
 **Built with:** FastAPI, PostgreSQL, React, TypeScript, pytest, Playwright, Docker and GitHub Actions.
 
 ## Run it

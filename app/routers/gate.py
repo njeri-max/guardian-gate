@@ -20,6 +20,7 @@ from app.schemas import (
     ExpectedAdult,
     GateChild,
     Id,
+    LateNotice,
     PassCreate,
     PassOut,
     PickupOut,
@@ -117,6 +118,14 @@ def start_without_pass(details: WithoutPass, db: Db, caller: Gate):
         raise HTTPException(404, "Child or adult not found.")
     lock_school(db, caller.school.id)
     return pickups.open_pickup(db, caller, child.id, details.adult_id, details.reason)
+
+
+@router.post("/gate/children/{child_id}/late", tags=["gate"])
+def tell_parents_child_is_waiting(child_id: Id, db: Db, caller: Gate) -> LateNotice:
+    child = db.get(Child, child_id)
+    if child is None or child.school_id != caller.school.id:
+        raise HTTPException(404, "Child not found.")
+    return LateNotice(parents_told=pickups.tell_parents_late(db, caller, child.id))
 
 
 @router.get("/pickups", response_model=list[PickupOut], tags=["gate"])

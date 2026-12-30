@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { post, type Adult, type Child, type Me, type Note, type Permission } from "./api";
 import { Buddy } from "./Buddy";
 import { demo } from "./Demo";
+import { Owl } from "./Owl";
 import { Field, Form, PrivateLink, Problem, useAction, useLoad } from "./ui";
 import { useWords } from "./words";
 
@@ -35,6 +36,7 @@ export function Family({ me, toGate }: { me: Me; toGate: () => Promise<void> }) 
           ))}
         </section>
       )}
+      {parent && <Owl today={me.today} changed={permissions.reload} />}
       {parent &&
         children.data?.map((child) => (
           <ChildCard key={child.id} child={child} me={me} changed={permissions.reload} collect={() => setPassFor(child)} />
@@ -67,10 +69,10 @@ export function Family({ me, toGate }: { me: Me; toGate: () => Promise<void> }) 
           <h2>{say("news")}</h2>
           {news.data?.length === 0 && <p>{say("none")}</p>}
           {news.data
-            ?.filter((note) => note.kind === "released")
+            ?.filter((note) => note.kind === "released" || note.kind === "late")
             .map((note) => (
-              <p key={note.id}>
-                🌟 {say("released", { name: note.child.name })}{" "}
+              <p key={note.id} className={note.kind === "late" ? "problem" : undefined}>
+                {note.kind === "late" ? "📞" : "🌟"} {say(note.kind as "released" | "late", { name: note.child.name })}{" "}
                 <small>{new Date(note.at).toLocaleString()}</small>
               </p>
             ))}

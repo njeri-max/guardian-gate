@@ -32,6 +32,13 @@ button:disabled { opacity: .6; cursor: wait; } .big { width: 100%; font-size: 1.
 .people { display: flex; flex-wrap: wrap; align-items: center; } .people a { padding: 12px; color: inherit; font-weight: 700; }
 .demo p { margin: 6px 0; } .demo img { display: block; width: 200px; border-radius: 12px; } .try { margin: 0 0 24px; } .try p { margin: 0; }
 
+.tag { display: inline-block; padding: 2px 12px; border: 2px solid var(--plum); border-radius: 99px; background: #f3f0b4; font-size: .85rem; vertical-align: middle; }
+.bubble { margin-top: 12px; padding: 12px 16px; border: 2px solid var(--plum); border-radius: 4px 18px 18px 18px; background: #fff; } .bubble p { margin: 0 0 8px; }
+footer { padding: 8px 16px 28px; text-align: center; } footer a, .protect a { color: inherit; }
+footer a { display: inline-block; padding: 12px; }
+.plain { list-style: none; padding: 0; } .plain li { margin: 10px 0; }
+.protect article { padding: 14px 0; border-top: 1px solid #cfaec8; } .protect article p { margin: 4px 0; } .protect h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; } .protect .todo { color: #8a2f08; font-weight: 700; } .protect li { margin: 6px 0; }
+
 /* Paper puppets: muted and low when asleep, bright and raised when awake. */
 .buddy { --main: #9a9ad2; --dark: #6d68b3; --light: #b9b8e4; display: inline-block; overflow: visible; }
 .buddy.awake { --main: #d8d21a; --dark: #b9b514; --light: #ece75a; }

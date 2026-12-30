@@ -30,7 +30,7 @@ export const demo = {
 };
 
 const people: { role: Role; name: string; story: string }[] = [
-  { role: "parent", name: "Parent", story: "You are Wambui, Amina's mother. You have allowed Aunt Mary to collect her today. Next, become the aunt." },
+  { role: "parent", name: "Parent", story: "You are Wambui, Amina's mother. You have allowed Aunt Mary to collect her today. Try asking Owl about tomorrow, or become the aunt." },
   { role: "guardian", name: "Aunt", story: "You are Mary, Amina's aunt. Open your pass, then take it to the gate." },
   { role: "staff", name: "Gate", story: "You are Daniel, at the school gate. Check the person, confirm, and watch the classroom screen wake up." },
   { role: "admin", name: "Office", story: "You are Grace, in the school office. See today's history, or block someone and try the pickup again." },

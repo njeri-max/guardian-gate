@@ -7,6 +7,7 @@ import { Classroom } from "./Classroom";
 import { demo, DemoBar, TryDemo } from "./Demo";
 import { Family } from "./Family";
 import { Gate } from "./Gate";
+import { Protect } from "./Protect";
 import "./style.css";
 import { Field, Form, Problem } from "./ui";
 import { LanguageContext, useWords, type Language } from "./words";
@@ -56,6 +57,9 @@ function App() {
         {me === null && <Welcome loggedIn={load} />}
         {me && <Home key={me.id} me={me} toGate={() => demo.enter("staff").then(load)} />}
       </main>
+      <footer>
+        <a href="/protect">🛡️ How we protect children</a>
+      </footer>
     </LanguageContext.Provider>
   );
 }
@@ -134,5 +138,5 @@ function Home({ me, toGate }: { me: Me; toGate: () => Promise<void> }) {
 }
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>{location.pathname === "/classroom" ? <Classroom /> : <App />}</StrictMode>,
+  <StrictMode>{location.pathname === "/classroom" ? <Classroom /> : location.pathname === "/protect" ? <Protect /> : <App />}</StrictMode>,
 );
