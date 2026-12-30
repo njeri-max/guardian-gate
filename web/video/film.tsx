@@ -202,7 +202,7 @@ const scenes: Scene[] = [
       <Animal t={t} animal="elephant" scarf="stripes" wakes={-3} x={by(60, 10)} width={by(330, 360)} />
       <Animal t={t} animal="lion" scarf="spots" wakes={0.4} x={by(390, 370)} width={by(300, 340)} />
       <Animal t={t} animal="tortoise" scarf="zigzag" wakes={1} x={by(1530, 720)} width={by(320, 350)} />
-      <Pop t={t} at={0.3} className="title end" style={{ left: by(690, 70), top: by(130, 190) }}><h1>GuardianGate</h1><p>guardian-gate.onrender.com</p><p className="by">Made by njeri-max<br />github.com/njeri-max/guardian-gate</p></Pop>
+      <Pop t={t} at={0.3} className="title end" style={{ left: by(690, 70), top: by(130, 190) }}><h1>GuardianGate</h1><p>guardian-gate.onrender.com</p></Pop>
     </>
   ) },
 ];
