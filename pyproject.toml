@@ -13,4 +13,5 @@ extend-immutable-calls = ["fastapi.Depends"]
 "migrations/versions/*" = ["E501"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
