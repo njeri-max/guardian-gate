@@ -92,6 +92,22 @@ RULES = [
     ("POST", "/api/children/999/guardians", {"admin", "parent"}),
     ("POST", "/api/authorisations", {"admin", "parent"}),
     ("POST", "/api/authorisations/999/cancel", {"admin", "parent"}),
+    ("POST", "/api/passes", {"parent", "guardian"}),
+    ("GET", "/api/gate/children", {"admin", "staff"}),
+    ("POST", "/api/gate/scan", {"admin", "staff"}),
+    ("POST", "/api/gate/without-pass", {"admin", "staff"}),
+    ("GET", "/api/pickups", {"admin", "staff"}),
+    ("POST", "/api/pickups/999/confirm", {"admin", "staff"}),
+    ("POST", "/api/pickups/999/reject", {"admin", "staff"}),
+    ("POST", "/api/pickups/999/release", {"admin", "staff"}),
+    ("POST", "/api/pickups/999/cancel", {"admin", "staff"}),
+    ("GET", "/api/blocks", {"admin"}),
+    ("POST", "/api/blocks", {"admin"}),
+    ("POST", "/api/blocks/999/lift", {"admin"}),
+    ("GET", "/api/history", {"admin"}),
+    ("GET", "/api/history/check", {"admin"}),
+    ("GET", "/api/notifications", {"admin", "staff", "parent", "guardian"}),
+    ("POST", "/api/notifications/read", {"admin", "staff", "parent", "guardian"}),
 ]
 OPEN = {("POST", "/api/login"), ("POST", "/api/logout"), ("POST", "/api/invitations/accept")}
 
@@ -116,11 +132,14 @@ def test_no_endpoint_is_missing_from_the_permission_table():
         if path.startswith("/api/")
         for method in methods
     }
-    named = {
-        (method, path.replace("authorisations/999", "authorisations/{authorisation_id}"))
-        for method, path, _ in RULES
-    }
-    named = {(method, path.replace("999", "{child_id}")) for method, path in named}
+    ids = {"authorisations": "authorisation", "pickups": "pickup", "blocks": "block"}
+
+    def template(path):
+        for word, name in ids.items():
+            path = path.replace(f"{word}/999", f"{word}/{{{name}_id}}")
+        return path.replace("999", "{child_id}")
+
+    named = {(method, template(path)) for method, path, _ in RULES}
     assert documented == named | OPEN
 
 

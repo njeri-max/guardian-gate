@@ -24,6 +24,7 @@ from app.schemas import (
     Invited,
 )
 from app.security import Caller, Family, invite, managed_child, needs, today_at
+from app.services.history import lock_school, record
 
 router = APIRouter()
 
@@ -65,9 +66,12 @@ def allow_pickup(details: AuthorisationCreate, db: Db, caller: Family):
     if details.pickup_date < today_at(caller.school):
         raise HTTPException(422, "The pickup day has already passed.")
 
+    lock_school(db, caller.school.id)
     authorisation = Authorisation(school_id=caller.school.id, **details.model_dump())
     db.add(authorisation)
     try:
+        db.flush()
+        record(db, caller.school.id, caller.user.id, "allowed", authorisation_id=authorisation.id)
         db.commit()
     except IntegrityError as error:
         raise HTTPException(409, "This guardian is already allowed on that day.") from error
@@ -99,10 +103,19 @@ def list_authorisations(db: Db, caller: Anyone):
     tags=["authorisations"],
 )
 def cancel_authorisation(authorisation_id: Id, db: Db, caller: Family):
+    lock_school(db, caller.school.id)
     authorisation = db.get(Authorisation, authorisation_id)
     if authorisation is None:
         raise HTTPException(404, "Permission not found.")
     managed_child(db, caller, authorisation.child_id)
-    authorisation.status = AuthorisationStatus.cancelled  # kept, not deleted, for the history
-    db.commit()
+    if authorisation.status == AuthorisationStatus.active:
+        authorisation.status = AuthorisationStatus.cancelled  # kept, not deleted
+        record(
+            db,
+            caller.school.id,
+            caller.user.id,
+            "permission_cancelled",
+            authorisation_id=authorisation.id,
+        )
+        db.commit()
     return authorisation

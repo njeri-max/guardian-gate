@@ -2,12 +2,15 @@ from datetime import date, datetime
 from enum import StrEnum
 
 from sqlalchemy import (
+    JSON,
+    BigInteger,
     CheckConstraint,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
     Index,
     String,
+    Text,
     UniqueConstraint,
     func,
     text,
@@ -48,6 +51,14 @@ class Role(StrEnum):
 
 class AuthorisationStatus(StrEnum):
     active = "active"
+    cancelled = "cancelled"
+
+
+class PickupStatus(StrEnum):
+    awaiting_check = "awaiting_check"
+    confirmed = "confirmed"
+    released = "released"
+    rejected = "rejected"
     cancelled = "cancelled"
 
 
@@ -190,3 +201,91 @@ class Authorisation(Base):
 
     child: Mapped[Child] = relationship(viewonly=True)
     guardian: Mapped[User] = relationship()
+
+
+class Block(Base):
+    """Someone who must never collect this child. A block always beats a permission."""
+
+    __tablename__ = "blocks"
+    __table_args__ = (
+        ForeignKeyConstraint(["child_id", "school_id"], ["children.id", "children.school_id"]),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"), index=True)
+    child_id: Mapped[int] = mapped_column(index=True)
+    name: Mapped[str] = mapped_column(String(80))
+    reason: Mapped[str] = mapped_column(Text)
+    lifted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PickupPass(Base):
+    __tablename__ = "pickup_passes"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    child_id: Mapped[int] = mapped_column(ForeignKey("children.id"))
+    adult_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Pickup(Base):
+    __tablename__ = "pickups"
+    __table_args__ = (
+        ForeignKeyConstraint(["child_id", "school_id"], ["children.id", "children.school_id"]),
+        one_of("status", PickupStatus),
+        # A child can only be collected once a day.
+        Index(
+            "uq_pickups_open_or_done",
+            "child_id",
+            "pickup_date",
+            unique=True,
+            postgresql_where=text("status IN ('awaiting_check', 'confirmed', 'released')"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"))
+    child_id: Mapped[int]
+    adult_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    pickup_date: Mapped[date]
+    status: Mapped[str] = mapped_column(String(20), server_default="awaiting_check")
+    without_pass_reason: Mapped[str | None] = mapped_column(Text)
+    checked_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    child: Mapped[Child] = relationship(viewonly=True)
+    adult: Mapped[User] = relationship(foreign_keys=[adult_id])
+
+
+class HistoryEvent(Base):
+    """Each event carries a seal made from the one before, so edits are noticeable.
+
+    Only ids are stored, never names, so personal details can still be deleted later.
+    """
+
+    __tablename__ = "history_events"
+
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"), primary_key=True)
+    number: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    actor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    action: Mapped[str] = mapped_column(String(40))
+    details: Mapped[dict] = mapped_column(JSON)
+    seal: Mapped[str] = mapped_column(String(64))
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"))
+    child_id: Mapped[int] = mapped_column(ForeignKey("children.id"))
+    kind: Mapped[str] = mapped_column(String(40))
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    child: Mapped[Child] = relationship()
