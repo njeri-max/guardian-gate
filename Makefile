@@ -1,5 +1,5 @@
 PY := .venv/bin/python
-.PHONY: live setup dev check test demo stop reset web e2e
+.PHONY: video live setup dev check test demo stop reset web e2e
 
 setup:  ## Install everything (once)
 	test -d .venv || python3 -m venv .venv
@@ -28,6 +28,10 @@ check: test  ## Everything the pipeline checks
 e2e: web  ## Play a whole pickup in real browsers
 	./scripts/db.sh start
 	cd web && npm run e2e
+
+video:  ## Film the real app again after a change (needs ffmpeg)
+	./scripts/db.sh start
+	./scripts/film.sh
 
 live:   ## Play the visitor stories on the real site
 	cd web && LIVE_URL=https://guardian-gate.onrender.com npm run e2e

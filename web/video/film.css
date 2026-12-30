@@ -1,0 +1,33 @@
+/* The film is always 1920 by 1080, and nothing moves unless the clock says so. */
+*, *::before, *::after { animation: none !important; transition: none !important; }
+body { overflow: hidden; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.scene { position: absolute; inset: 0; overflow: hidden; background: #f8e6cc; }
+.night-sky { background: var(--night) url("../src/sky.svg") center / 100% 100%; }
+.at { position: absolute; display: block; }
+.words { position: absolute; z-index: 5; left: 0; right: 0; bottom: 34px; width: fit-content; max-width: 1780px; margin: 0 auto; padding: 22px 48px; background: var(--paper); border: 6px solid var(--plum); border-radius: 30px; font-size: 56px; line-height: 1.15; font-weight: 800; text-align: center; }
+.person { display: block; width: 100%; overflow: visible; transform-origin: 50% 100%; }
+.stand { bottom: -30px; }
+.cut *, .cut { fill: var(--paper) !important; stroke: var(--paper) !important; stroke-width: 22; stroke-linejoin: round; stroke-linecap: round; }
+.phone { width: 554px; height: 796px; border: 18px solid var(--plum); border-radius: 58px; background: var(--plum); box-shadow: 0 0 0 10px var(--paper); box-sizing: content-box; height: 795px; }
+.phone img { position: absolute; inset: 0; width: 554px; height: 795px; border-radius: 40px; }
+.ring { position: absolute; width: 150px; height: 150px; margin: -75px; border-radius: 50%; border: 14px solid var(--orange); }
+.finger { position: absolute; font-size: 110px; line-height: 1; margin: 0 0 0 -52px; }
+.laptop { left: 400px; width: 1080px; height: 780px; border: 20px solid var(--plum); border-radius: 36px; overflow: hidden; box-shadow: 0 0 0 10px var(--paper); box-sizing: content-box; }
+.laptop img { position: absolute; width: 1548px; left: -240px; top: -10px; }
+.note { padding: 20px 32px; background: #fff; border: 6px solid var(--plum); border-radius: 26px; font-size: 44px; font-weight: 800; white-space: nowrap; }
+.mark { font-size: 190px; line-height: 1; font-weight: 900; color: var(--orange); -webkit-text-stroke: 8px var(--plum); paint-order: stroke; }
+.stopped { font-size: 210px; -webkit-text-stroke: 0; }
+.box { padding: 40px 34px; min-height: 510px; text-align: center; background: var(--paper); border: 7px solid var(--plum); border-radius: 44px; }
+.box .icon { display: grid; place-items: center; width: 140px; height: 140px; margin: 0 auto 24px; font-size: 84px; line-height: 1; border-radius: 50%; background: #f3f0b4; border: 6px solid var(--plum); }
+.box h2 { font-size: 48px; } .box p { margin: 0; font-size: 40px; line-height: 1.25; } .box small { display: block; margin-top: 20px; font-size: 34px; font-weight: 800; color: var(--cobalt); }
+.title { color: var(--paper); width: 1080px; } .title h1 { font-size: 150px; margin: 0; white-space: nowrap; } .title p { margin: 10px 0 0; font-size: 54px; font-weight: 700; }
+.end { width: 800px; text-align: center; padding: 50px 20px; color: var(--plum); background: var(--paper); border: 7px solid var(--plum); border-radius: 44px; } .end h1 { font-size: 104px; } .end p { font-size: 52px; color: var(--cobalt); } .end .by { font-size: 34px; color: var(--plum); }
+.animal .puppet { transform: var(--pose) !important; transform-origin: 50% 90%; }
+.animal .buddy { width: 100%; display: block; }
+.chalk { position: absolute; inset: -60px 0 auto; text-align: center; color: #f4f6ff; font-size: 60px; }
+.gate { inset: 0; width: 1920px; height: 1080px; }
+.stop-point { top: 310px; width: 200px; text-align: center; font-size: 38px; font-weight: 800; }
+.stop-point b { display: grid; place-items: center; width: 180px; height: 180px; margin: 0 auto 18px; font-size: 92px; line-height: 1; border-radius: 50%; background: #fff; border: 8px solid var(--plum); }
+.passed b { background: #f3f0b4; border-color: var(--cobalt); } .stop-point em { display: block; font-size: 64px; line-height: 1.1; font-style: normal; color: #0b6b4f; }
+.dark { inset: 0; z-index: 9; background: var(--night); }

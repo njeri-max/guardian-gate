@@ -9,6 +9,7 @@
 web/node_modules
 web/dist
 web/e2e
+web/video
 web/test-results
 **/__pycache__
 **/.env*
